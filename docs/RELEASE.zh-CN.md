@@ -17,7 +17,7 @@
 
 ## 本机复验
 
-从仓库根目录在新环境安装 `.[inference]`，用获准使用的绝对路径设置 BIMO_TEST_ASSETS。额外的浏览器集成需要 Chrome 和 Node.js 20 或更高版本。不要把结果写入 Git 跟踪目录。
+从仓库根目录在新环境安装 `.[inference]`，用获准使用的绝对路径设置 BIMO_TEST_ASSETS。确认 `python -m pip show bimo-ink` 显示 0.1.0，且 `bimo --version` 和 `python -m bimo --version` 输出一致。旧私有包也使用 `bimo` 作为导入名，升级时请新建环境，避免文件相互覆盖。额外的浏览器集成需要 Chrome 和 Node.js 20 或更高版本。不要把结果写入 Git 跟踪目录。
 
 ```sh
 python -m unittest discover -s tests -v
@@ -35,7 +35,7 @@ node tests/cache.mjs && node tests/recovery.mjs
 
 ## 仍需完成
 
-1. 发布前核对贡献署名和第三方声明。当前保留 Python 防上传标记与 JS 的 private 设置。[PyPI 同名项目](https://pypi.org/project/bimo/)属于其他软件，公开分发名和 npm 作用域需确认。
+1. 发布前核对贡献署名和第三方声明。当前保留 Python 防上传标记与 JS 的 private 设置。公开前复核 PyPI 上 `bimo-ink` 的可用性及 npm 作用域权限。
 2. 按[清单](../THIRD_PARTY.zh-CN.md)逐项核对 CASIA 衍生物、默认风格、拆字和笔顺、浏览器下载、预建索引和第三方声明。保留未获准项的访问限制。
 3. 完成独立人工盲评、书写者关联风险复核和拟支持平台实测。当前没有 Linux、Windows、GPU、iOS 或 Android 真机验收结论。
 4. 定义可分发的具体范围，再按获准版本核查历史、包清单、摘要和全新环境安装。此仓库没有自动公开任务，版本号不代表发布许可。

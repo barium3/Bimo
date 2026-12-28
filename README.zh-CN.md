@@ -8,12 +8,13 @@ Bimo 将中文文字转换为可以绘制、回放和导出的书写轨迹。用
 
 ## 从源码安装
 
-建议新建 Python 3.12 虚拟环境，最低版本为 3.11。请从当前仓库根目录执行以下命令。[PyPI 上的同名项目](https://pypi.org/project/bimo/)是另一个终端界面库。
+Python 发行包名为 `bimo-ink`，代码中使用 `from bimo import Bimo`，命令行使用 `bimo`。当前版本仅从私有仓库安装。请新建 Python 3.11 或更高版本的虚拟环境，在仓库根目录执行以下命令。[PyPI 上的另一个项目](https://pypi.org/project/bimo/)也使用 `bimo` 作为导入名，请将两个项目安装在不同的虚拟环境中。
 
-推理资源托管在 [Barium3/Bimo](https://huggingface.co/Barium3/Bimo)。首次下载需有仓库访问权限。以下命令从本地源码安装，使用 Hugging Face 官方客户端登录。
+首次下载推理资源需要 [Barium3/Bimo](https://huggingface.co/Barium3/Bimo) 的访问权限。请使用 Hugging Face 官方客户端登录。
 
 ```sh
 python -m pip install '.[inference]'
+python -m pip show bimo-ink
 hf auth login
 python -m bimo download
 python -m bimo --offline verify

@@ -8,12 +8,13 @@ Bimo turns Chinese text into pen trajectories you can draw, replay and export. W
 
 ## Install from source
 
-Use Python 3.11+ in a new virtual environment. Run the following commands from this checkout. [The PyPI name bimo](https://pypi.org/project/bimo/) belongs to an unrelated terminal UI library.
+The Python distribution is `bimo-ink`. Use `from bimo import Bimo` in Python and `bimo` on the command line. This build is private. Install it from the repository root in a fresh Python 3.11+ virtual environment. The [unrelated PyPI project](https://pypi.org/project/bimo/) also imports as `bimo`, so keep the two projects in separate environments.
 
-The private [Barium3/Bimo](https://huggingface.co/Barium3/Bimo) repository requires access for the first download. Install the client from this checkout. Authentication uses the official Hugging Face CLI.
+The first model download requires access to [Barium3/Bimo](https://huggingface.co/Barium3/Bimo). Authenticate with the official Hugging Face CLI.
 
 ```sh
 python -m pip install '.[inference]'
+python -m pip show bimo-ink
 hf auth login
 python -m bimo download
 python -m bimo --offline verify
