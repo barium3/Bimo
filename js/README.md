@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [TypeScript reference](src/bimo.d.mts)
 
-Write Chinese pen trajectories in a browser. The engine uses ES modules, workers and WebAssembly SIMD. Inference runs locally, including component planning and continuation. The private archive contains no model files. Bimo.js uses the [MIT License](LICENSE).
+Write Chinese pen trajectories in a browser. The engine uses ES modules, workers and WebAssembly SIMD. Inference runs locally, including component planning and continuation. The SDK archive contains no model files. Bimo.js uses the [MIT License](LICENSE).
 
 [Python SDK](https://github.com/barium3/Bimo) · [Model files](https://huggingface.co/Barium3/Bimo)
 
@@ -14,11 +14,11 @@ Use Node.js 20+ for packaging. Run `pnpm pack` in the checkout’s `js` director
 npm install --offline --ignore-scripts ./barium3-bimo-0.1.0.tgz
 ```
 
-The authenticated Python client prints the local snapshot path with `python -m bimo --offline download` after the first download. The SDK checks the [seven file hashes](src/pins.mjs). Keep tokens and private files out of public directories.
+Follow the [browser deployment guide](https://github.com/barium3/Bimo#deployment) to download the seven model files. If you already have the Python cache, run `python -m bimo --offline download` to print its snapshot path. The SDK checks the [seven file hashes](src/pins.mjs).
 
 ## Use the SDK
 
-Import from `@barium3/bimo` if your build handles worker URLs and Wasm. Alternatively run `./node_modules/.bin/bimo-copy public/bimo` in an authorized local project. Preserve relative paths and mount the seven approved files under the same origin at `/assets/`. The SDK never needs a Hub token. Serve ES modules as JavaScript and Wasm as `application/wasm`. A secure context, module workers, Web Crypto and Wasm SIMD are required.
+Import from `@barium3/bimo` if your build handles worker URLs and Wasm. Alternatively run `./node_modules/.bin/bimo-copy public/bimo` in your project. Preserve relative paths and mount the seven model files under the same origin at `/assets/`. Serve ES modules as JavaScript and Wasm as `application/wasm`. A secure context, module workers, Web Crypto and Wasm SIMD are required.
 
 ```js
 import {Bimo, Layout, Result} from '/bimo/bimo.mjs'
@@ -74,10 +74,10 @@ For offline restarts, your application must also cache its HTML, modules, worker
 node bin/bimo-index.mjs /path/to/bimo ./default.bimo
 ```
 
-Use a fresh destination outside Git. The optional 138 MiB file is private. Rebuild older projections for this format. In your own app, set `indexURL: '/default.bimo'` for same-origin, redirect-free loading. Auto mode imports it only on a missing default index with all assets stored. Damaged data falls back to local computation. Custom styles require their own solver run. A constrained network can make preloading slower.
+Use a fresh destination outside Git. Keep the optional 138 MiB index local. Rebuild older projections for this format. In your own app, set `indexURL: '/default.bimo'` for same-origin, redirect-free loading. Auto mode imports it only on a missing default index with all assets stored. Damaged data falls back to local computation. Custom styles require their own solver run. A constrained network can make preloading slower.
 
 On memory-constrained devices, try `workers: 3` and `indexMiB: 4`. Test on the intended device.
 
 ## Verify
 
-Run `node --test tests/api.test.mjs` with no weights. Set `BIMO_TEST_ASSETS` to cover the seven private file pins. With Chrome installed, set `BIMO_CHROME` to its executable and run `npm run test:browser`. Output goes to ignored `results/`. The optional `npm run test:types` needs TypeScript. Use `pnpm pack` for a private archive. The optional kernel rebuild uses Apple Clang and Python 3.
+Run `node --test tests/api.test.mjs` with no weights. Set `BIMO_TEST_ASSETS` to cover the seven model file hashes. With Chrome installed, set `BIMO_CHROME` to its executable and run `npm run test:browser`. Output goes to ignored `results/`. The optional `npm run test:types` needs TypeScript. Use `pnpm pack` to create a local archive. The optional kernel rebuild uses Apple Clang and Python 3.

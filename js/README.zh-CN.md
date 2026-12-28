@@ -10,13 +10,13 @@ Bimo.js 自研代码采用 [MIT 许可证](LICENSE)。
 
 ## 从源码测试与打包
 
-进入仓库的 `js/` 目录。使用带有五个资源包的本地目录，或使用已获授权的 Python 客户端执行 `python -m bimo --offline download` 输出的目录。
+进入仓库的 `js/` 目录。按[浏览器部署指南](https://github.com/barium3/Bimo/blob/main/README.zh-CN.md#部署)下载七个模型文件。如果已用 Python 缓存模型，可运行 `python -m bimo --offline download` 查看快照目录。
 
 ```sh
 node --test tests/api.test.mjs
 ```
 
-可选的 `npm run test:types` 需要安装 TypeScript。`npm run test:browser` 需要 Chrome 和资源目录，分别设置 `BIMO_CHROME` 和 `BIMO_TEST_ASSETS`。浏览器测试会把输出保存在忽略提交的 `results/` 中。使用 `pnpm pack` 创建私有压缩包。
+可选的 `npm run test:types` 需要安装 TypeScript。`npm run test:browser` 需要 Chrome 和资源目录，分别设置 `BIMO_CHROME` 和 `BIMO_TEST_ASSETS`。浏览器测试会把输出保存在忽略提交的 `results/` 中。使用 `pnpm pack` 创建本地压缩包。
 
 ## 从本地包安装
 
@@ -26,7 +26,7 @@ node --test tests/api.test.mjs
 npm install --offline --ignore-scripts ./barium3-bimo-0.1.0.tgz
 ```
 
-七个文件相对于资源根目录的位置如下，校验值见 [pins.mjs](src/pins.mjs)。仅使用已授权的本机文件。SDK 不从外部模型站下载文件。
+七个文件相对于资源根目录的位置如下，校验值见 [pins.mjs](src/pins.mjs)。SDK 不从外部模型站下载文件。
 
 ```text
 base/base.safetensors

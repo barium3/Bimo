@@ -60,15 +60,21 @@ Bimo 写一个字，先规划整字，再决定笔尖下一步往哪里走。书
 
 ## 部署
 
-按运行环境选择一种方式即可。以下命令从仓库根目录执行，适用于 macOS 和 Linux。首次下载需有 [Barium3/Bimo](https://huggingface.co/Barium3/Bimo) 私有模型仓库的访问权限。
+先克隆源码，再选择 Python 或 JavaScript 部署。两种方式使用同一套 [Hugging Face 模型文件](https://huggingface.co/Barium3/Bimo)。以下命令适用于 macOS 和 Linux。
+
+```sh
+git clone https://github.com/barium3/Bimo.git
+cd Bimo
+```
 
 ### Python 本地部署
 
-在新的 Python 3.11+ 虚拟环境中安装 `bimo-ink`。下载命令会把与当前客户端匹配的模型存入本机缓存，并输出目录路径。
+使用 Python 3.11 或更高版本创建虚拟环境，从源码安装 `bimo-ink`。下载命令会把与当前客户端匹配的模型存入本机缓存，并输出目录路径。
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install '.[inference]'
-hf auth login
 python -m bimo download
 python -m bimo --offline verify
 ```
@@ -83,7 +89,6 @@ python -m bimo --offline verify
 <summary>将 SDK 和七个模型文件放入新目录 <code>../bimo-site</code></summary>
 
 ```sh
-hf auth login
 node js/bin/bimo-copy.mjs ../bimo-site/bimo
 rev=542d77e85394d3f308589e56c58b58c09b2003be
 for file in base/base.safetensors base/vocabulary.json style/default.json \
@@ -97,7 +102,7 @@ done
 
 </details>
 
-将 `bimo-site` 作为受访问控制的静态站点根目录，通过 HTTPS 或 localhost 提供服务。网页从同一来源的 `/bimo/` 加载 SDK，从 `/assets/` 读取模型。访问令牌只留在部署机上。
+将 `bimo-site` 作为静态站点根目录，通过 HTTPS 或 localhost 提供服务。网页从同一来源的 `/bimo/` 加载 SDK，从 `/assets/` 读取模型。
 
 首次加载时，SDK 会校验资源并尝试写入浏览器缓存。打开[浏览器示例](js/README.zh-CN.md#在自己的页面中调用)，确认能生成 SVG，即可验证整条推理流程。
 

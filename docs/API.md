@@ -41,11 +41,11 @@ pen = Bimo.from_pretrained("Barium3/Bimo", revision="v0.1.0",
                            cache_dir="./model-cache", local_files_only=True, threads=1)
 ```
 
-Install `.[inference]` from this checkout for inference or `.[hub]` for download only. Authenticate with `hf auth login` before first access. Avoid logging tokens. `Bimo.load(assets=None, *, style="default", threads=None, cache_dir=None, local_files_only=False, token=None)` resolves an explicit directory first, then BIMO_HOME, then the Hub cache. An incomplete local directory fails without network fallback. Setting threads affects PyTorch process-wide.
+Install `.[inference]` from this checkout for inference or `.[hub]` for download only. The first download reads the pinned model files from [Hugging Face](https://huggingface.co/Barium3/Bimo). `Bimo.load(assets=None, *, style="default", threads=None, cache_dir=None, local_files_only=False, token=None)` resolves an explicit directory first, then BIMO_HOME, then the Hub cache. An incomplete local directory fails without network fallback. Setting threads affects PyTorch process-wide.
 
 `Bimo.from_pretrained` always uses the Hub path. The SDK alias `v0.1.0` resolves locally to commit `542d77e85394d3f308589e56c58b58c09b2003be` for the official repository. This does not depend on a remote tag. Mirrors specified via BIMO_REPO_ID must provide the same descriptor and packs. Supply a full immutable mirror commit if the alias is unavailable there. The client checks 14 files, including the descriptor and five manifests, with SHA-256 and pack dependency checks. Local packs without a descriptor use local manifest checks.
 
-Use `--offline`, `BIMO_OFFLINE=1`, `HF_HUB_OFFLINE=1` or `local_files_only=True` to disable downloads. A warm cache needs no login. Signing out leaves cached files in place. `bimo download` fills missing entries and `bimo download --force` refreshes a damaged cache. `--cache-dir` selects the Hub cache parent. BIMO_HOME points to the actual snapshot. Resolve symlinks when copying caches.
+Use `--offline`, `BIMO_OFFLINE=1`, `HF_HUB_OFFLINE=1` or `local_files_only=True` to disable downloads. Once the cache is complete, the client reuses it without checking for updates. `bimo download` fills missing entries and `bimo download --force` refreshes a damaged cache. `--cache-dir` selects the Hub cache parent. BIMO_HOME points to the actual snapshot. Resolve symlinks when copying caches.
 
 ## Inputs and composition
 

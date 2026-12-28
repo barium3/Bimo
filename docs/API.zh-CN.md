@@ -53,12 +53,12 @@ other = Bimo.from_pretrained("Barium3/Bimo", revision="v0.1.0",
                              cache_dir="./model-cache", local_files_only=True)
 ```
 
-- 安装 `.[inference]` 提供推理和下载功能。只准备缓存可安装 `.[hub]`。首次下载私有模型需事先 `hf auth login`，也可使用环境变量 HF_TOKEN。传入 token 时仅用于联网请求。避免将实际令牌写入源码、参数日志和分享的文件。
+- 安装 `.[inference]` 提供推理和下载功能。只准备缓存可安装 `.[hub]`。首次下载从 [Hugging Face](https://huggingface.co/Barium3/Bimo) 获取客户端指定版本的模型文件。
 - `Bimo.load()` 在无显式目录且未设置 BIMO_HOME 时自动查缓存。`Bimo.from_pretrained(repo_id=None, *, revision=None, cache_dir=None, local_files_only=False, force_download=False, token=None, style="default", threads=None)` 总是走缓存与 Hub 路径，忽略 BIMO_HOME。预下载函数 `bimo.hub.download` 返回校验通过的 Resources。
 - 官方模型为 `Barium3/Bimo`，SDK 别名 `v0.1.0` 映射到固定提交 `542d77e85394d3f308589e56c58b58c09b2003be`。可用 BIMO_REPO_ID 指定同一快照的镜像。支持 SDK 别名 `v0.1.0` 或完整提交哈希，不追随 main。程序只请求 14 个推理文件，包括 5 份清单及 bimo.json。所有资源都缓存后，未编码字和部件组合也能离线使用。
 - SDK 内置 bimo.json 的 SHA-256。校验链覆盖模型族、版本、每份资源清单、跨包依赖和文件内容。检测到不一致会停止加载。原始本地分包目录可以不带 bimo.json，仍按本地包的依赖和校验规则处理。
 - 默认使用 Hugging Face 标准缓存，`cache_dir` 与命令行 `--cache-dir` 指向缓存根目录。`BIMO_HOME` 则直接指向包含 base 等子目录的资源目录。搬迁时请复制完整的实际文件，注意缓存内可能有符号链接。
-- `--offline`、`local_files_only=True`、`BIMO_OFFLINE=1` 或 `HF_HUB_OFFLINE=1` 均可禁止下载。缓存完好时不请求版本更新，也无需有效登录。`verify` 始终仅校验本地。缓存不全可联网执行 `bimo download` 补齐。缓存损坏可联网执行 `bimo download --force` 重新下载。已下载的私有文件仍保存在本机，退出登录不会清除它们。
+- `--offline`、`local_files_only=True`、`BIMO_OFFLINE=1` 或 `HF_HUB_OFFLINE=1` 均可禁止下载。缓存完好时不请求版本更新。`verify` 始终仅校验本地。缓存不全可联网执行 `bimo download` 补齐。缓存损坏可联网执行 `bimo download --force` 重新下载。
 
 ```sh
 bimo --cache-dir ./model-cache download
@@ -213,7 +213,7 @@ except BimoError as e:
 | invalid_formula、unsupported_character、unsupported_space、unsupported_punctuation | 结构式、缺字、空白、标点选项 |
 | invalid_layout、layout_overflow、invalid_record | 排版参数、严格模式空间不足或保存的记录无效 |
 | invalid_prefix | 点格式、点数、目标字名、行号或前缀模式不匹配 |
-| hub_unavailable、hub_access、download_failed | 缺少依赖、无私有仓库访问权限或下载失败 |
+| hub_unavailable、hub_access、download_failed | 缺少依赖、无法访问指定仓库或版本或下载失败 |
 | offline、cache_error、incomplete_snapshot、version_mismatch | 禁止联网、缓存读取异常、资源不全或版本不匹配 |
 | invalid_style、resource_error | 风格参数或本地资源完整性 |
 | composition_failed、planning_failed、numeric_error | 部件证据、规划过程、数值异常 |

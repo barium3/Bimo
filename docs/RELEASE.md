@@ -1,8 +1,8 @@
-# Bimo 0.1.0 private review
+# Bimo 0.1.0 release checks
 
 [简体中文](RELEASE.zh-CN.md) · [Rights register](../THIRD_PARTY.md)
 
-The [MIT License](../LICENSE) covers the original software. Both repositories remain private. The Hub client supports authenticated download of one frozen model revision. There is no publishing or automatic upload job. Use HF_HUB_OFFLINE=1 with a verified cache or set BIMO_HOME to the local assets for disconnected runs.
+The [MIT License](../LICENSE) covers the original software. The source is on [GitHub](https://github.com/barium3/Bimo). Both clients use the same frozen model revision on [Hugging Face](https://huggingface.co/Barium3/Bimo). There is no publishing or automatic upload job. Use HF_HUB_OFFLINE=1 with a verified cache or set BIMO_HOME to the local assets for disconnected runs.
 
 ## Environment
 
@@ -43,10 +43,10 @@ The first suite can run without any inference dependencies. The integration suit
 
 The Python and browser SDKs share the same frozen model. Re-export verified 220 backbone and 12 planner tensors. Five packs matched byte for byte. The four Wasm kernels rebuilt identically. Updating the default projection header preserved its numerical payload. No training took place.
 
-On macOS arm64, the private checks covered the Python and local HTTP APIs, the typed browser package, Chrome storage recovery and offline restart, simulated touch and desktop WKWebView. Use an absolute BIMO_TEST_ASSETS path and run `node --test tests/api.test.mjs`, `node tests/typecheck.mjs` and `npm run test:browser` from the Git checkout's js directory. TypeScript and Chrome are separate prerequisites. Device checks for iOS and Android remain open.
+On macOS arm64, integration tests covered the Python and local HTTP APIs, the typed browser package, Chrome storage recovery and offline restart, simulated touch and desktop WKWebView. Use an absolute BIMO_TEST_ASSETS path and run `node --test tests/api.test.mjs`, `node tests/typecheck.mjs` and `npm run test:browser` from the Git checkout's js directory. TypeScript and Chrome are separate prerequisites. Device checks for iOS and Android remain open.
 
 The browser output matched the preceding implementation byte for byte in 406 main and 79 page batches. Against frozen Python references, 8,194 of 8,196 vocabulary units matched stroke starts, caps and metadata with maximum coordinate error below 0.001. This covers 3,961 native units and 4,235 missing Han labels. The known batch exceptions are 蛇 and 䦃. All 370 page positions passed. Of the 8,105 standard Han labels, 133 reached the 550-point limit. See [the evaluation limits](../MODEL_CARD.md).
 
 The default output for 3,876 native Han labels was screened against 3,000,178 same-label pairs across training, validation and both reference pools. No pair matched point count and all stroke starts with every coordinate within 1/128 after origin alignment and scaling. Other styles, transformed copies, passage overlap and writer association require further review. This screen cannot establish consent, anonymity or legibility.
 
-Both package manifests retain private distribution safeguards. Before any public release, check the availability of `bimo-ink` on PyPI and access to the npm scope. For upgrades from older private builds, use a fresh environment to avoid overlapping files in the `bimo` import package.
+Both package manifests block registry uploads. Before publishing packages, verify the PyPI name `bimo-ink` and npm scope `@barium3`. After publication, test both installation commands in clean environments and update the GitHub and Hugging Face guides. For upgrades from older builds, use a fresh environment to avoid overlapping files in the `bimo` import package.

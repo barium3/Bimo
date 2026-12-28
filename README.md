@@ -60,15 +60,21 @@ Drag the right edge of the frame to adjust the line width. On release, the text 
 
 ## Deployment
 
-Choose one setup. Run the commands from the repository root on macOS or Linux. The first download requires access to the private [Barium3/Bimo](https://huggingface.co/Barium3/Bimo) model repository.
+Clone the source, then choose Python or JavaScript. Both use the same [model files on Hugging Face](https://huggingface.co/Barium3/Bimo). The commands below are for macOS and Linux.
+
+```sh
+git clone https://github.com/barium3/Bimo.git
+cd Bimo
+```
 
 ### Python on your machine
 
-Install `bimo-ink` in a fresh Python 3.11+ virtual environment. The download command caches the model revision pinned by the client and prints the local directory.
+Use Python 3.11+ to create a virtual environment and install `bimo-ink` from source. The download command caches the model revision pinned by the client and prints the local directory.
 
 ```sh
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install '.[inference]'
-hf auth login
 python -m bimo download
 python -m bimo --offline verify
 ```
@@ -83,7 +89,6 @@ Use Node.js 20+ and the Hugging Face CLI to prepare the static files on the depl
 <summary>Stage the SDK and seven model files in a new <code>../bimo-site</code> directory</summary>
 
 ```sh
-hf auth login
 node js/bin/bimo-copy.mjs ../bimo-site/bimo
 rev=542d77e85394d3f308589e56c58b58c09b2003be
 for file in base/base.safetensors base/vocabulary.json style/default.json \
@@ -97,7 +102,7 @@ done
 
 </details>
 
-Serve `bimo-site` as the root of an access-controlled site over HTTPS or localhost. The page loads the SDK from `/bimo/` and model files from `/assets/` on the same origin. Keep Hub credentials on the deployment machine.
+Serve `bimo-site` as the site root over HTTPS or on localhost. The page loads the SDK from `/bimo/` and model files from `/assets/` on the same origin.
 
 On first load, the SDK verifies the files and tries to cache them in the browser. Run the [browser example](js/README.md#use-the-sdk) and check that it produces an SVG.
 
