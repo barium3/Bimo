@@ -36,13 +36,11 @@ Bimo plans the whole character before moving the pen. Twelve vectors together re
 
 ## Examples
 
-Both sketches use Bimo.js to generate pen paths and [p5.js](https://p5js.org/) to draw them.
-
 ### Handwriting completion
 
-[Live demo](https://editor.p5js.org/barium1022/full/CO3nbthYz) · [p5.js code](https://editor.p5js.org/barium1022/sketches/CO3nbthYz)
+[Live demo](https://editor.p5js.org/barium1022/full/CO3nbthYz)
 
-See how Bimo completes 好 from four different starting paths. White strokes simulate user input. Bimo picks up where the pen stopped and finishes the character in pink.
+Watch four ways to begin 好, or draw 女 on the left with a mouse, stylus, or finger. Your strokes stay white. When you pause, Bimo completes 好 in pink.
 
 <p align="center">
   <img src="docs/media/completion.gif" width="320" alt="Four ways to begin 好, with separate and connected strokes.">
@@ -50,7 +48,7 @@ See how Bimo completes 好 from four different starting paths. White strokes sim
 
 ### Continuous writing
 
-[Live demo](https://editor.p5js.org/barium1022/full/ItHQX9_sW) · [p5.js code](https://editor.p5js.org/barium1022/sketches/ItHQX9_sW)
+[Live demo](https://editor.p5js.org/barium1022/full/ItHQX9_sW)
 
 Drag the right edge of the frame to adjust the line width. On release, the text reflows and Bimo rewrites the passage line by line, starting at the same point.
 

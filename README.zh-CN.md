@@ -36,13 +36,11 @@ Bimo 写一个字，先规划整字，再决定笔尖下一步往哪里走。书
 
 ## 案例
 
-两个案例都用 Bimo.js 生成笔迹，用 [p5.js](https://p5js.org/) 绘制。
-
 ### 半字续写
 
-[在线演示](https://editor.p5js.org/barium1022/full/CO3nbthYz) · [p5.js 示例代码](https://editor.p5js.org/barium1022/sketches/CO3nbthYz)
+[在线演示](https://editor.p5js.org/barium1022/full/CO3nbthYz)
 
-用四种不同的写法起笔，看看 Bimo 如何续完同一个「好」字。白色是模拟输入，粉色是模型续写的笔迹。
+可以先看四种起笔示范，也可以用鼠标、触控笔或手指在左侧写「女」。你的笔迹保留为白色，停笔后 Bimo 用粉色续完「好」字。
 
 <p align="center">
   <img src="docs/media/completion.gif" width="320" alt="用四种不同的起笔续写「好」，包括分笔和连笔。">
@@ -50,7 +48,7 @@ Bimo 写一个字，先规划整字，再决定笔尖下一步往哪里走。书
 
 ### 连续书写
 
-[在线演示](https://editor.p5js.org/barium1022/full/ItHQX9_sW) · [p5.js 示例代码](https://editor.p5js.org/barium1022/sketches/ItHQX9_sW)
+[在线演示](https://editor.p5js.org/barium1022/full/ItHQX9_sW)
 
 拖动白框右边缘调整行宽。松手后，文字自动换行，Bimo 从同一个位置起笔，逐行重写整段文字。
 
