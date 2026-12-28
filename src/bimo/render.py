@@ -3,13 +3,6 @@ from html import escape
 from math import isfinite
 
 
-def sample():
-    """A hand-authored geometric example, independent of any handwriting corpus."""
-    return [{"char": "山", "via": "example", "cap": False,
-             "ink": [[47, 8, 1], [47, 83, 0], [9, 32, 1],
-                     [9, 84, 0], [90, 84, 0], [90, 32, 1], [90, 90, 0]]}]
-
-
 def path(ink):
     if not ink or ink[0][2] != 1:
         raise ValueError("A trace must start with a pen lift")

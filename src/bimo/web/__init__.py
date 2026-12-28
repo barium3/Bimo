@@ -1,8 +1,6 @@
-"""Loopback-only preview. No downloads or external assets."""
+"""Loopback-only JSON API."""
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
 import json
-import webbrowser
 
 from ..errors import BimoError
 from ..result import Result
@@ -34,7 +32,7 @@ def _style(pen, raw):
     return {"vector": v}
 
 
-class Demo(BaseHTTPRequestHandler):
+class JsonHandler(BaseHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
@@ -43,16 +41,15 @@ class Demo(BaseHTTPRequestHandler):
         return (self.headers.get('Host') == self.server.expected and
                 self.headers.get('Origin', base) == base)
 
-    def reply(self, status, payload, kind='application/json; charset=utf-8'):
-        body = payload if isinstance(payload, bytes) else json.dumps(
-            payload, ensure_ascii=False, allow_nan=False).encode('utf8')
+    def reply(self, status, payload):
+        body = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
         self.send_response(status)
-        self.send_header('Content-Type', kind)
+        self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Content-Length', str(len(body)))
         self.send_header('Cache-Control', 'no-store')
         self.send_header('X-Content-Type-Options', 'nosniff')
         self.send_header('Content-Security-Policy',
-                         "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'")
+                         "default-src 'none'; frame-ancestors 'none'; base-uri 'none'")
         self.end_headers()
         self.wfile.write(body)
 
@@ -62,15 +59,11 @@ class Demo(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.local():
             return self.fail(403, "forbidden", "仅允许本机同源请求")
-        if self.path == '/':
-            return self.reply(200, self.server.page, 'text/html; charset=utf-8')
         if self.path == '/style':
             pen = self.server.pen
             point = pen.get_style()
             return self.reply(200, {'name': pen.style.name(point), 'vector': point,
                                     'structure': all(pen.assets.available(k) for k in ('symbols', 'structure'))})
-        if self.path == '/favicon.ico':
-            return self.reply(204, b'')
         self.fail(404, "not_found", "未知接口")
 
     def do_POST(self):
@@ -115,20 +108,17 @@ class Demo(BaseHTTPRequestHandler):
 
 
 def server(pen, port=0):
-    srv = ThreadingHTTPServer(("127.0.0.1", port), Demo)
+    srv = ThreadingHTTPServer(("127.0.0.1", port), JsonHandler)
     srv.expected = "127.0.0.1:" + str(srv.server_port)
-    srv.page = Path(__file__).with_name("index.html").read_bytes()
     srv.pen = pen
     return srv
 
 
-def serve(pen, port=0, browser=True):
+def serve(pen, port=0):
     with server(pen, port) as srv:
         url = "http://" + srv.expected + "/"
         print(url, flush=True)
         print("Bimo 仅在本机运行，按 Ctrl+C 结束。", flush=True)
-        if browser:
-            webbrowser.open(url)
         try:
             srv.serve_forever()
         except KeyboardInterrupt:

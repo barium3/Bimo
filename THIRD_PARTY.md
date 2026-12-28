@@ -1,12 +1,12 @@
 # Third-party notices and data sources
 
-[简体中文](THIRD_PARTY.zh-CN.md) · [MIT License](LICENSE) · [Browser notices](https://github.com/barium3/Bimo/blob/main/js/THIRD_PARTY.md)
+[简体中文](THIRD_PARTY.zh-CN.md) · [MIT License](LICENSE)
 
-The MIT License covers Bimo’s original software and documentation. Third-party files retain their own notices. The Python archive and wheel omit model files, datasets, style coordinates and numerical libraries. The browser package includes compiled kernels and a separate demo library.
+The MIT License covers Bimo’s original software and documentation. Third-party files retain their own notices. The Python archive and wheel omit model files, datasets, style coordinates and numerical libraries. The browser package includes four WebAssembly kernels compiled from the included C sources.
 
 | Resource | Upstream and use | Before any distribution |
 |---|---|---|
-| Backbone and derived model | [CASIA-OLHWDB](https://nlpr.ia.ac.cn/databases/handwriting/Application_form.html), 1.0 and 1.1 isolated targets, additional 1.2 references, 2.0 to 2.2 text | Check the acquisition agreement, research acknowledgment and specific permissions for public downloads, derivatives, demonstrations and downstream use |
+| Backbone and derived model | [CASIA-OLHWDB](https://nlpr.ia.ac.cn/databases/handwriting/Application_form.html), 1.0 and 1.1 isolated targets, additional 1.2 references, 2.0 to 2.2 text | Check the acquisition agreement, research acknowledgment and specific permissions for public downloads, derivatives and downstream use |
 | Default coordinate | Re-encoded generated pen traces conditioned upstream on one study writer | Assess scope of consent, re-identification and permitted uses of the coordinate and generated samples separately |
 | IDS data | [CJKVI](https://github.com/cjkvi/cjkvi-ids#licenses), 7,909 core and 79,658 optional entries | Check the referenced [CHISE](https://gitlab.chise.org/CHISE/ids) terms for the precise input revision, modifications, source and notice obligations |
 | IDS data | [BabelStone IDS](https://babelstone.co.uk/CJK/IDS.TXT), 171 core and 10,626 optional entries | Preserve the version and file header. See the verified input below |
@@ -16,7 +16,7 @@ The MIT License covers Bimo’s original software and documentation. Third-party
 
 The provider recommends citing C.-L. Liu, F. Yin, D.-H. Wang, Q.-F. Wang, *CASIA online and offline Chinese handwriting databases*, ICDAR, 2011, pp. 37–41.
 
-The inference extra uses [PyTorch](https://github.com/pytorch/pytorch), [NumPy](https://github.com/numpy/numpy) and [safetensors](https://github.com/huggingface/safetensors). The optional browser test uses [Playwright](https://github.com/microsoft/playwright). These dependencies are installed separately. Check the notices for the exact versions if packaging them for distribution.
+The inference extra uses [PyTorch](https://github.com/pytorch/pytorch), [NumPy](https://github.com/numpy/numpy) and [safetensors](https://github.com/huggingface/safetensors). These dependencies are installed separately. Check the notices for the exact versions if packaging them for distribution.
 
 ## Verified inputs
 
@@ -31,4 +31,4 @@ Reconstruction matched all 8,097 core and 90,405 extended decompositions, plus 8
 
 The CJKVI and Yi Bai input bytes matched upstream. CJKVI points to the [CHISE terms](https://gitlab.chise.org/CHISE/ids/-/blob/0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc/README.md#license), which describe GPL version 2 or later. Resolve applicability to the exact data revision and the transformed tables, credits, changes, license text and corresponding source before distribution. Review the derived projection independently. The BabelStone file header permits personal and commercial use without attribution. Retain the header and provenance. The [Yi Bai notice](https://huggingface.co/Barium3/Bimo/blob/main/NOTICE-Yi-Bai.txt) accompanies the data in the model repository.
 
-The CASIA academic terms cover sample use, research-group scope, acknowledgment and commercial arrangements. Review the acquisition agreement, consent and any supplemental permission before distribution. The Hub extra installs [huggingface_hub](https://github.com/huggingface/huggingface_hub) separately. Browser demos contain a separately licensed p5.js distribution.
+The CASIA academic terms cover sample use, research-group scope, acknowledgment and commercial arrangements. Review the acquisition agreement, consent and any supplemental permission before distribution. The Hub extra installs [huggingface_hub](https://github.com/huggingface/huggingface_hub) separately.

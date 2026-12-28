@@ -8,9 +8,9 @@ import tempfile
 import unittest
 from xml.etree import ElementTree
 
-from bimo import Bimo, ResourceError, Resources, formula, units, vector
+from bimo import Bimo, Result, ResourceError, Resources, formula, units, vector
 from bimo.cli import main
-from bimo.render import sample, svg
+from bimo.render import svg
 from bimo.resources import FAMILY, digest
 from bimo.style import StyleSpace
 
@@ -70,15 +70,17 @@ class OfflineTests(unittest.TestCase):
             formula("沐⿱", {"沐": "⿰氵木"}.get)
 
     def test_render(self):
-        trace = sample()
+        trace = [dict(char="山", via="native", cap=False, ink=[[0, 0, 1], [2, 1, 0]])]
         trace[0]["query"] = "<tag>&"
         doc = ElementTree.fromstring(svg(trace, replay=True))
         self.assertTrue(doc.findall(".//{*}animate"))
         self.assertFalse(doc.findall(".//{*}tag"))
         with tempfile.TemporaryDirectory() as folder:
-            dest = Path(folder) / "example.svg"
-            main(["example", "--svg", str(dest), "--replay"])
-            self.assertTrue(ElementTree.parse(dest).findall(".//{*}path"))
+            dest = Path(folder) / "ink.svg"
+            record = Path(folder) / "ink.json"
+            Result(trace, style=[0]*128, metadata={"text": "山"}).save(record)
+            main(["layout", str(record), "--svg", str(dest), "--replay"])
+            self.assertTrue(ElementTree.parse(dest).findall(".//{*}animate"))
 
 
 if __name__ == "__main__":

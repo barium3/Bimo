@@ -10,7 +10,9 @@ export const run=(cmd,args)=>execFileSync(cmd,args,{encoding:'utf8'}).trim()
 export const rss=pid=>+run('/bin/ps',['-p',String(pid),'-o','rss='])/1024
 export async function session(page,fn,options={}){
   mkdirSync('results',{recursive:true})
-  const server=options.offline?null:spawn(process.execPath,[options.bin||'bin/bimo-serve.mjs','--assets',options.assets||process.env.BIMO_TEST_ASSETS||process.env.BIMO_HOME||'../assets','--port','0',...options.solo?['--solo']:[],...options.index?['--index',options.index]:[]],{stdio:['ignore','pipe','inherit']})
+  const assets=options.assets||process.env.BIMO_TEST_ASSETS||process.env.BIMO_HOME||'../assets'
+  const server=options.offline?null:spawn(process.execPath,
+    ['tests/host.mjs',assets,options.src||'src',options.solo?'solo':'shared'],{stdio:['ignore','pipe','inherit']})
   let chrome,profile
   try {
     const lines=server?createInterface({input:server.stdout}):null
@@ -91,6 +93,6 @@ export async function session(page,fn,options={}){
   }
 }
 export async function shell(ev,until){
-  await ev("navigator.serviceWorker.register('/app-worker.js').then(()=>navigator.serviceWorker.ready).then(()=>true)")
+  await ev("navigator.serviceWorker.register('/offline.js').then(()=>navigator.serviceWorker.ready).then(()=>true)")
   await until('!!navigator.serviceWorker.controller')
 }

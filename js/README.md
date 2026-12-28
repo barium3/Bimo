@@ -1,27 +1,20 @@
 # Bimo.js · 0.1.0
 
-[简体中文](README.zh-CN.md) · [TypeScript reference](src/bimo.d.mts) · [Minimal sketch](examples/minimal/sketch.mjs) · [Studio](examples/studio/sketch.mjs)
+[简体中文](README.zh-CN.md) · [TypeScript reference](src/bimo.d.mts)
 
-Write Chinese pen trajectories in a browser. The engine uses ES modules, workers and WebAssembly SIMD. The two demos add p5.js for drawing. Inference runs locally, including component planning and continuation. The private archive contains no model files. Bimo.js uses the [MIT License](LICENSE).
+Write Chinese pen trajectories in a browser. The engine uses ES modules, workers and WebAssembly SIMD. Inference runs locally, including component planning and continuation. The private archive contains no model files. Bimo.js uses the [MIT License](LICENSE).
 
 [Python SDK](https://github.com/barium3/Bimo) · [Model files](https://huggingface.co/Barium3/Bimo)
 
-## Start locally
+## Install locally
 
-Use Node.js 20+ and authorized local packs. From the Git checkout, change to the `js` directory. The Python client prints the verified snapshot path with `python -m bimo --offline download` after private setup. Pass that directory to the local host.
-
-```sh
-node bin/bimo-serve.mjs --assets /path/to/bimo --port 53553
-```
-
-Open the [studio](http://127.0.0.1:53553/) or [minimal sketch](http://127.0.0.1:53553/minimal/). The host binds to loopback, verifies the [seven file hashes](src/pins.mjs) and serves an allowlist. Use `--solo` to test without cross-origin isolation. Changing ports creates another storage origin. Keep tokens and private files out of any public directory.
-
-To use a locally built archive in a separate project, run
+Use Node.js 20+ for packaging. Run `pnpm pack` in the checkout’s `js` directory and install the resulting archive in your project.
 
 ```sh
 npm install --offline --ignore-scripts ./barium3-bimo-0.1.0.tgz
-./node_modules/.bin/bimo-serve --assets /path/to/bimo --port 53553
 ```
+
+The authenticated Python client prints the local snapshot path with `python -m bimo --offline download` after the first download. The SDK checks the [seven file hashes](src/pins.mjs). Keep tokens and private files out of public directories.
 
 ## Use the SDK
 
@@ -51,7 +44,7 @@ try {
 }
 ```
 
-Each instance handles one active request. A new request or `pen.cancel()` rejects the old one with `AbortError`. Use `workerURL` to override worker resolution. Cross-origin isolation enables parallel inference with shared memory. The local host sends `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. The fallback has one inference lane. Permit same-origin workers, scripts, assets and Wasm compilation in your content security policy.
+Each instance handles one active request. A new request or `pen.cancel()` rejects the old one with `AbortError`. Use `workerURL` to override worker resolution. Cross-origin isolation enables parallel inference with shared memory. Configure your server to send `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`. The fallback has one inference lane. Permit same-origin workers, scripts, assets and Wasm compilation in your content security policy.
 
 ### Input and output
 
@@ -73,18 +66,17 @@ Each instance handles one active request. A new request or `pen.cancel()` reject
 
 Call `await pen.prepare({onStage: console.log})` to warm up a style. Native requests skip the build. The seven files occupy about 52.6 MiB. Each persistent index adds about 137 MiB. Building also needs temporary buffers. If the index cannot be persisted the full projection stays in memory. `pen.stats.indexBytes` excludes the model, metadata, solver scratch space and browser overhead. Inspect `pen.info.cache`, `pen.stats.indexSource` and `await Bimo.cacheInfo()`. Close active instances before `await Bimo.clearCache({scope: 'all'})`. Other scopes are assets, index and custom.
 
-The studio registers a service worker for both demos. Visit it first, check storage and wait for installation before restarting offline. The SDK alone leaves static asset caching to your application. Browser eviction, site-data cleanup and private mode can remove access. Protect this origin because other code there can read its data.
+For offline restarts, your application must also cache its HTML, modules, workers and Wasm. The SDK manages model and index storage in IndexedDB. Browser eviction, site-data cleanup and private mode can remove access. Protect this origin because other code there can read its data.
 
 ### Optional default projection
 
 ```sh
 node bin/bimo-index.mjs /path/to/bimo ./default.bimo
-node bin/bimo-serve.mjs --assets /path/to/bimo --index ./default.bimo
 ```
 
 Use a fresh destination outside Git. The optional 138 MiB file is private. Rebuild older projections for this format. In your own app, set `indexURL: '/default.bimo'` for same-origin, redirect-free loading. Auto mode imports it only on a missing default index with all assets stored. Damaged data falls back to local computation. Custom styles require their own solver run. A constrained network can make preloading slower.
 
-Touch-first demos request at most three workers, a 4 MiB projection page budget and pixel density up to 2. Test on the intended device before promising support. On a phone, localhost refers to the phone itself.
+On memory-constrained devices, try `workers: 3` and `indexMiB: 4`. Test on the intended device.
 
 ## Verify
 

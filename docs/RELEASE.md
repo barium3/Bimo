@@ -23,10 +23,9 @@ python -m unittest discover -s tests -v
 export BIMO_TEST_ASSETS=/path/to/local/assets
 python -m unittest discover -s tests -v
 python training/check.py
-python tests/preview.py /path/to/local/test-results
 ```
 
-The first suite can run without any inference dependencies. The integration suite requires all five packs and tests missing packs by constructing temporary subsets. The optional preview test needs an already installed Node.js, Playwright and Chromium. Set BIMO_CHROME for a local Chrome executable and make Playwright available to Node. It binds only to localhost. Test output contains generated traces, so write it outside the repository.
+The first suite can run without any inference dependencies. The integration suite requires all five packs and tests missing packs by constructing temporary subsets. Test output contains generated traces, so write it outside the repository.
 
 ## Before distribution
 
@@ -42,7 +41,7 @@ The first suite can run without any inference dependencies. The integration suit
 
 The Python and browser SDKs share the same frozen model. Re-export verified 220 backbone and 12 planner tensors. Five packs matched byte for byte. The four Wasm kernels rebuilt identically. Updating the default projection header preserved its numerical payload. No training took place.
 
-On macOS arm64, the private checks covered the Python API and preview, the typed browser package, Chrome storage recovery and offline restart, simulated touch and desktop WKWebView. Use an absolute BIMO_TEST_ASSETS path and run `node --test tests/api.test.mjs`, `node tests/typecheck.mjs` and `npm run test:browser` from the Git checkout's js directory. TypeScript and Chrome are separate prerequisites. Device checks for iOS and Android remain open.
+On macOS arm64, the private checks covered the Python and local HTTP APIs, the typed browser package, Chrome storage recovery and offline restart, simulated touch and desktop WKWebView. Use an absolute BIMO_TEST_ASSETS path and run `node --test tests/api.test.mjs`, `node tests/typecheck.mjs` and `npm run test:browser` from the Git checkout's js directory. TypeScript and Chrome are separate prerequisites. Device checks for iOS and Android remain open.
 
 The browser output matched the preceding implementation byte for byte in 406 main and 79 page batches. Against frozen Python references, 8,194 of 8,196 vocabulary units matched stroke starts, caps and metadata with maximum coordinate error below 0.001. This covers 3,961 native units and 4,235 missing Han labels. The known batch exceptions are 蛇 and 䦃. All 370 page positions passed. Of the 8,105 standard Han labels, 133 reached the 550-point limit. See [the evaluation limits](../MODEL_CARD.md).
 

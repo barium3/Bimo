@@ -1,4 +1,4 @@
-"""Stable public errors for Python, the command line and the local preview."""
+"""Stable public errors for Python, the command line and the local HTTP API."""
 
 
 class BimoError(ValueError):

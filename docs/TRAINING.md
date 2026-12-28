@@ -6,7 +6,7 @@ The inference package does not import the scripts in `training/`. They are separ
 
 ## Rehearsal without any study data
 
-Install the inference extra and run `python training/check.py`. It constructs temporary geometric records, exercises sequence windows, evaluates 15 input settings and both structure objectives, and performs no optimizer steps. It does not demonstrate model quality.
+Install the inference extra and run `python training/check.py`. It constructs temporary geometric records, exercises sequence windows, evaluates 15 input settings and both structure objectives, and performs no optimizer steps. This check does not measure model quality.
 
 ## Backbone
 
@@ -33,4 +33,4 @@ The reference scripts write new research artifacts, not distribution approvals. 
 
 ## Experimental access to the frozen planner
 
-Run [the slots example](../examples/slots.py) with the base and style packs installed. It uses the low-level `bimo.model` modules directly under inference mode. It reads the 12 × 320 slots for one native glyph, the context features and the independent decoder output. These research modules can change between candidates. Use `Bimo.write` for application code.
+The low-level `bimo.model` modules expose the 12 × 320 planning slots, context features and independent decoder output. These research interfaces may change. Use `Bimo.write` for application code.

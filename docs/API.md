@@ -73,7 +73,7 @@ pen.style.save(v, "point.json")
 variant = pen.write("清风", style=pen.style.load("point.json"))
 ```
 
-The sole preset is `default`. Vectors are 128 finite float32 values. Exploration moves a signed distance in a seeded unit direction using NumPy. Seeds span 0 through 4294967295. Save the actual vector across runtimes. Interpolate with t in [0,1]. Use nonnegative weights with a positive sum. Distance is Euclidean. Only `pen.set_style(v)` changes future calls. Reset with `pen.set_style()`. A new style can trigger a component index build. `StyleSpace`, `vector`, `formula` and `units` are also available without weights. See the [planning example](../examples/slots.py).
+The sole preset is `default`. Vectors are 128 finite float32 values. Exploration moves a signed distance in a seeded unit direction using NumPy. Seeds span 0 through 4294967295. Save the actual vector across runtimes. Interpolate with t in [0,1]. Use nonnegative weights with a positive sum. Distance is Euclidean. Only `pen.set_style(v)` changes future calls. Reset with `pen.set_style()`. A new style can trigger a component index build. `StyleSpace`, `vector`, `formula` and `units` are also available without weights.
 
 ## Continuous writing and partial completion
 
@@ -112,18 +112,19 @@ Layout is independent of decoding. Use `Layout()` with `pen.write(..., layout=..
 | `wrap`, `padding`, `align` | True, 0, start. Also center or end |
 | `overflow` | shrink proportionally with a warning or error for strict bounds |
 
-`frame` describes the canvas and `bounds` the path extent excluding stroke width. Read `placed` for display coordinates with zero-based line and cell. Preserve raw ink for continuation. `fit` keeps composition intact. Chain `move`, `scale` and clockwise `rotate` on copies. Reapplying layout starts from raw ink. See [typesetting](../examples/typeset.py).
+`frame` describes the canvas and `bounds` the path extent excluding stroke width. Read `placed` for display coordinates with zero-based line and cell. Preserve raw ink for continuation. `fit` keeps composition intact. Chain `move`, `scale` and clockwise `rotate` on copies. Reapplying layout starts from raw ink.
 
-## CLI, preview and errors
+## CLI and errors
 
 ```sh
 bimo --offline verify
 bimo write '山[⿰氵木]水' --continuous --record full.json --svg ink.svg --replay
 bimo layout full.json --bounds 0 0 390 640 --direction vertical --placed placed.json
 bimo --json-errors write '山🙂'
-bimo demo --port 8765 --no-browser
 ```
 
 `--record` saves a reusable record, `--json` raw glyphs and `--placed` display points. `--prefix` reads UTF-8 JSON. `--complete-prefix` keeps the final supplied glyph. Use `bimo --help` for style commands. Runtime errors with `--json-errors` write to stderr and exit with 2. In Python catch `BimoError` (including StyleError and ResourceError). Inspect `as_dict()`, `code`, one-based `unit` and `token`. Handle unsupported input, invalid layout or prefix, missing resources, cache corruption and Hub access separately.
 
-The preview accepts local same-origin requests. GET /style returns the current vector and structure availability. POST /style accepts explore, interpolate, mix and distance operations with a 32 KiB limit. POST /write accepts text, style, map_punctuation, continuous, prefix, partial and layout. POST /layout accepts record and optional layout. Both use JSON up to 2 MiB and 16 units. Invalid inputs return HTTP 400 with structured error information.
+## Local HTTP API
+
+Call `bimo.web.serve(pen, port=8765)` after importing `bimo.web`. The API accepts JSON on the loopback interface and checks the host and origin. GET /style returns the current vector and structure availability. POST /style accepts explore, interpolate, mix and distance operations with a 32 KiB limit. POST /write accepts text, style, map_punctuation, continuous, prefix, partial and layout. POST /layout accepts record and optional layout. Both use JSON up to 2 MiB and 16 units. Invalid inputs return HTTP 400 with structured error information.

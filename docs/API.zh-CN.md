@@ -64,7 +64,6 @@ other = Bimo.from_pretrained("Barium3/Bimo", revision="v0.1.0",
 bimo --cache-dir ./model-cache download
 bimo --cache-dir ./model-cache --offline verify
 bimo --cache-dir ./model-cache --offline write '山[⿰氵木]水' --svg out.svg
-bimo --cache-dir ./model-cache --offline demo
 ```
 
 ## 整幅排版
@@ -88,7 +87,7 @@ wide.replay("横排.svg")
 assert wide.glyphs == source.glyphs
 ```
 
-也可一次调用 `pen.write("清风\n徐来", layout=sheet)`，或直接写 `pen.write("山水", bounds=(10, 20, 320, 180), font_size=100)`。排版只处理生成后的轨迹，不参与模型解码。直接使用 `sheet.place(source.glyphs, source.metadata.get("flow"))` 可以获取 Page。加载完整记录、排版和导出只依赖 Python 标准库。见[可运行示例](../examples/typeset.py)。
+也可一次调用 `pen.write("清风\n徐来", layout=sheet)`，或直接写 `pen.write("山水", bounds=(10, 20, 320, 180), font_size=100)`。排版只处理生成后的轨迹，不参与模型解码。直接使用 `sheet.place(source.glyphs, source.metadata.get("flow"))` 可以获取 Page。加载完整记录、排版和导出只依赖 Python 标准库。
 
 | 参数 | 含义及默认行为 |
 |---|---|
@@ -104,7 +103,7 @@ assert wide.glyphs == source.glyphs
 - `result.placed` 返回展示用坐标副本。启用排版后，`line` 和 `cell` 是从 0 起算的行或列号和格号。`row` 仍是模型原行号。索引、`glyphs`、`strokes` 始终读取原始轨迹。续写时传完整记录或原始点，排版后的字典不能用作前缀。
 - `result.fit(800, 600, padding=32)` 把已有构图整体等比放入新画布，不重新断行。适合保留连续书写的相对落位。另有 `move(x, y)`、`scale(factor)`、`rotate(degrees)`。移动会带着画布一起平移，缩放和顺时针旋转以画布中心为基准。以上操作均返回新结果，可链式调用。再次 `layout(...)` 从原始笔迹开始，清除几何变换。
 - 只需改变导出尺寸时可以调用 `result.to_svg("整幅.svg", width=800, height=600, padding=32, align="center")`。`replay` 也接受这些参数。
-- 启用排版后每个空格占一格，制表符占四格，换行符强制换行或换列。空白不会生成字或改变模型的上下文。行内结构式 `[⿰氵木]` 占一格。预览页打开「整幅排版」后可用 Shift+Enter 插入换行，先应用排版再提交含空白的文本。
+- 启用排版后每个空格占一格，制表符占四格，换行符强制换行或换列。空白不会生成字或改变模型的上下文。行内结构式 `[⿰氵木]` 占一格。
 
 ## 连续书写和半字续写
 
@@ -137,7 +136,6 @@ more = pen.write("山沐清风", continuous=True, prefix=page[:2], partial=False
 - 原始点或字典数组默认续写最后一字。完整记录默认固定所有已写完的字，cut 留下的半字自动续写。partial=False 表示末字也已写完。partial=True 需要提供前缀。输入 style 控制续写部分，前缀不会自动改变风格坐标。
 - 行文和续写输出额外包含 row（行号）与 given（保留点数）。用 `g["ink"][:g["given"]]` 读取给定部分，用 `g["ink"][g["given"]:]` 读取新增部分。用 `result.prefix` 取原始前缀副本，无前缀时为 None。完整记录的 metadata 另含 continuous、partial 和 prefix_units。
 - 先用短句测试。字间位置可能漂移，模型也可能提前停止或触顶。`cap=False` 不能保证新增笔画、字形完整或可读。未编码字和组合字尤其需要目视核对。**导出的轨迹、SVG 和完整记录均包含已给的笔迹。**
-- 预览页可勾选连续书写并点击「写出来」，切换整页或单字。向左拖动进度条，点击「从进度处续写」，或用「导入前缀 JSON」读取点数组或字典列表。页面续写操作只对本次请求生效。可运行[完整示例](../examples/continue_writing.py)。
 
 
 ### 保存与接写
@@ -194,7 +192,7 @@ result = pen.write("清风", style=pen.style.load("point.json"))
 - 插值比例 t 在 0 至 1 之间。mix 默认等权，允许非负权重，按总和归一，至少有一个权重大于零。distance 是向量欧氏距离，不能当作视觉相似度评分。
 - 上述运算和 load 都不改变当前点。`pen.set_style(v)` 更新后续调用，无参时恢复默认。共享实例上建议按次传入 style。新坐标首次组字需重建索引。
 - `from bimo import StyleSpace, vector, explore, formula, units` 支持无权重使用。显式向量运算与文件读写可用 `StyleSpace()`，只有随机探索需要 NumPy。字名快捷式需要提供拆分查找函数。
-- [研究示例](../examples/slots.py)演示底层规划与解码。研究模块属于实验性接口。
+- 底层规划与解码模块属于实验性接口。
 
 ## 错误处理
 
@@ -238,16 +236,15 @@ bimo write '清' --prefix ink-prefix.json --record continued.json
 bimo write '清风徐来' --continuous --prefix complete.json --complete-prefix --svg more.svg
 bimo layout page.json --bounds 0 0 390 640 --font-size 120 --letter-spacing 20 --line-spacing 40 --direction vertical --padding 28 --align center --svg vertical.svg --placed placed.json
 bimo write '清风徐来水波不兴' --prefix page.json --record longer.json
-bimo demo --port 8765 --no-browser
 ```
 
 `--json` 写原始轨迹，`--placed` 写排版轨迹，`--record` 写完整记录。`write` 和 `layout` 共用排版选项，包括 `--no-wrap` 和 `--overflow error`。`layout` 无需权重。`--json-errors` 放在子命令前，执行失败时向 stderr 写 JSON，退出码为 2。命令行语法错误由 argparse 报告。
 
-## 本地 HTTP
-
 命令行的 `--prefix` 读取 UTF-8 JSON 前缀文件，格式同 Python 的 prefix。可直接传入完整记录。
 
-启动预览后使用 `http://127.0.0.1:8765`。仅接受本机同源请求。POST 使用 application/json，/style 最大 32 KiB，/write 和 /layout 各最大 2 MiB，最多 16 个单元。服务不保存笔迹、向量或文件路径。
+## 本地 HTTP 接口
+
+导入 `bimo.web` 后，调用 `bimo.web.serve(pen, port=8765)` 启动本机 JSON 接口。服务仅监听 `127.0.0.1`，检查请求主机和来源。POST 使用 application/json，/style 最大 32 KiB，/write 和 /layout 各最大 2 MiB，最多 16 个单元。服务不保存笔迹、向量或文件路径。
 
 | 路径 | 内容 |
 |---|---|
@@ -262,4 +259,4 @@ bimo demo --port 8765 --no-browser
 {"text":"山[⿰氵木]水，清风","style":"default","map_punctuation":true,"continuous":true,"prefix":[[0,0,1],[0.01,0.06,0]]}
 ```
 
-风格输入为 default 或 128 个数的一维数组，省略时继承完整前缀记录的风格，无记录时使用服务的当前点。每次请求独立。页面默认关闭标点映射。输入错误返回 HTTP 400，保留原字符串字段 error，并增加可机读的错误信息。
+风格输入为 default 或 128 个数的一维数组，省略时继承完整前缀记录的风格，无记录时使用服务的当前点。每次请求独立。默认关闭标点映射。输入错误返回 HTTP 400，保留原字符串字段 error，并增加可机读的错误信息。

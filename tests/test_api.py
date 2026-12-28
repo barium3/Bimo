@@ -1,5 +1,5 @@
 """Public contract checks. All test output is temporary."""
-from contextlib import redirect_stderr, redirect_stdout
+from contextlib import closing, redirect_stderr, redirect_stdout
 from http.client import HTTPConnection
 import io
 import json
@@ -13,13 +13,13 @@ from xml.etree import ElementTree
 
 from bimo import Bimo, BimoError, Result, StyleError, StyleSpace, __version__, units
 from bimo.cli import main
-from bimo.render import sample
 from bimo.web import server
 
 
 class ContractTests(unittest.TestCase):
     def test_result_offline(self):
-        glyphs = sample()
+        glyphs = [dict(char="山", via="native", cap=False,
+                       ink=[[47, 8, 1], [47, 83, 0], [1, 0, 1], [2, 2, 0], [3, 1, 0], [4, 2, 1], [5, 0, 0]])]
         result = Result(glyphs, style=[0]*128, metadata={"text": "山"})
         self.assertIsInstance(result, list)
         self.assertEqual(result[0], glyphs[0])
@@ -179,6 +179,11 @@ class InstalledContractTests(unittest.TestCase):
                 finally:
                     conn.close()
             try:
+                with closing(HTTPConnection("127.0.0.1", srv.server_port, timeout=10)) as conn:
+                    conn.request("GET", "/")
+                    response = conn.getresponse()
+                    self.assertEqual(response.status, 404)
+                    self.assertEqual(json.load(response)["code"], "not_found")
                 v = pen.explore(seed=17, amount=.35)
                 out = post("/write", {"text": "山，水", "style": v, "map_punctuation": True})
                 self.assertEqual(out, pen.write("山，水", style=v, map_punctuation=True).to_dict())

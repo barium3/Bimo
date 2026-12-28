@@ -4,7 +4,7 @@
 
 Bimo turns Chinese text into pen trajectories you can draw, replay and export. Write a phrase with `pen.write("山水")`, look up a character’s structure with `pen.write("沐⿰")`, or specify its parts with `pen.compose("⿰氵木")`. The Python and browser clients share a frozen model and a 128-dimensional style space.
 
-**0.1.0 · Private preview.** The model knows 3,876 Han characters natively. Component composition, continuous writing and partial completion are experimental. See [measurements and limitations](MODEL_CARD.md) before evaluating output quality.
+**0.1.0 · Private build.** The model knows 3,876 Han characters natively. Component composition, continuous writing and partial completion are experimental. See [measurements and limitations](MODEL_CARD.md) before evaluating output quality.
 
 ## Install from source
 
@@ -22,27 +22,9 @@ python -m bimo --offline write '山水' --svg ink.svg
 
 `Bimo.load()` uses a supplied directory, BIMO_HOME or the cached Bimo snapshot in that order. It can populate the cache automatically. To bypass BIMO_HOME and require a cached snapshot, use `Bimo.from_pretrained("Barium3/Bimo", local_files_only=True)`. Set `HF_HUB_OFFLINE=1` to disable Hub downloads. Inference always runs locally. Never commit tokens or model files.
 
-## Run the p5.js demos
+## Browser SDK
 
-From the repository root, use Node.js 20+ and the cached snapshot from the preceding step. If you already have the model directory, pass it directly to `--assets`.
-
-```sh
-node js/bin/bimo-serve.mjs --assets "$(python -m bimo --offline download)" --port 53553
-```
-
-Open the [studio](http://127.0.0.1:53553/) or [minimal sketch](http://127.0.0.1:53553/minimal/). The server supplies local files over loopback. The browser performs inference on device. Keep Hub credentials out of the page. See the [browser guide](https://github.com/barium3/Bimo/blob/main/js/README.md) for the typed API, caching and mobile limits. The JS package is separate from the Python distribution.
-
-## Try it without weights
-
-For a standalone demo, use an environment with setuptools 77+ and wheel installed.
-
-```sh
-python -m pip install --no-index --no-build-isolation .
-python -m bimo example --svg example.svg --replay
-python -m unittest discover -s tests -v
-```
-
-Open the SVG locally. The demonstration uses a few geometric strokes created in code. It exercises rendering without representing a model prediction. Structure parsing, vector validation and SVG output need only the Python standard library.
+[Bimo.js](https://github.com/barium3/Bimo/blob/main/js/README.md) runs inference in the browser. Install it separately from Python. In a trusted environment, use `python -m bimo --offline download` to locate the verified snapshot. Serve only the seven required files from a controlled origin. Keep Hub credentials out of browser code.
 
 ## Local model directories
 
@@ -53,10 +35,9 @@ python -m pip install --no-index --find-links /path/to/wheels --no-build-isolati
 export BIMO_HOME=/path/to/local/assets
 python -m bimo verify
 python -m bimo write '清风徐来' --svg ink.svg --json ink.json
-python -m bimo demo
 ```
 
-The preview binds to the loopback interface. It uses local assets and limits each request to 16 glyphs. Stop it with Ctrl+C. To specify assets per command, use `python -m bimo --assets /path/to/assets write 山`.
+To specify assets per command, use `python -m bimo --assets /path/to/assets write 山`.
 
 ## Write and export
 
@@ -93,7 +74,7 @@ page.save("record.json")
 Result.load("record.json").layout(bounds=(0, 0, 640, 340), font_size=124).replay("wide.svg")
 ```
 
-Bounds use x, y, width and height. Read `page.frame` for the canvas and `page.bounds` for the actual path extent. A layout wraps by cell and shrinks to fit unless `overflow="error"`. Set `direction` to `horizontal`, `vertical` (rightmost column first) or `vertical-lr`. For whole-page scaling that preserves the model’s placement use `source.fit(900, 320, padding=32)`. Reflow and SVG export work from a saved record without inference dependencies. See [the example](examples/typeset.py).
+Bounds use x, y, width and height. Read `page.frame` for the canvas and `page.bounds` for the actual path extent. A layout wraps by cell and shrinks to fit unless `overflow="error"`. Set `direction` to `horizontal`, `vertical` (rightmost column first) or `vertical-lr`. For whole-page scaling that preserves the model’s placement use `source.fit(900, 320, padding=32)`. Reflow and SVG export work from a saved record without inference dependencies.
 
 ## Experimental page writing and continuation
 
@@ -105,7 +86,7 @@ continued = pen.write("山", prefix=ink[:len(ink)//2])
 extended = pen.write("山沐清风", continuous=True, prefix=page[:2], partial=False, style=v)
 ```
 
-Supply the entire target text. A prefix accepts one point array or ordered glyph records with `ink` and a zero-based `row` in shared coordinates. Points are [x, y, pen_start], with 1 at each stroke start. A raw prefix treats the last glyph as unfinished unless `partial=False`. A Result inherits style and mode and keeps complete glyphs fixed. Use `page.cut(0.5, unit=2)` for a partial second glyph. Output includes the supplied points in full, including in trajectory-only exports. Check `given` and `cap` on each glyph. Start with short runs. Long outputs can drift or truncate. See the [working example](examples/continue_writing.py).
+Supply the entire target text. A prefix accepts one point array or ordered glyph records with `ink` and a zero-based `row` in shared coordinates. Points are [x, y, pen_start], with 1 at each stroke start. A raw prefix treats the last glyph as unfinished unless `partial=False`. A Result inherits style and mode and keeps complete glyphs fixed. Use `page.cut(0.5, unit=2)` for a partial second glyph. Output includes the supplied points in full, including in trajectory-only exports. Check `given` and `cap` on each glyph. Start with short runs. Long outputs can drift or truncate.
 
 ## Components
 
@@ -117,7 +98,7 @@ Supply the entire target text. A prefix accepts one point array or ordered glyph
 | `structure` | Shared planner for structure requests and missing characters, loaded on demand |
 | `extended` | Optional lookups for additional shorthand and nested components |
 
-The native vocabulary includes 3,876 Han characters. Coverage of a symbolic table does not guarantee readable handwriting. See the [model card](MODEL_CARD.md) for the measured limits. [Local examples](examples/write.py) and [verification instructions](docs/RELEASE.md) are included.
+The native vocabulary includes 3,876 Han characters. Coverage of a symbolic table does not guarantee readable handwriting. See the [model card](MODEL_CARD.md) for the measured limits.
 
 ## Documentation and license
 

@@ -15,8 +15,8 @@ MIT 许可证适用于 Bimo 的自研软件与配套文档。第三方文件保�
 | [Yi Bai ids_lv1](https://github.com/yi-bai/ids/blob/2f5edf58fe49e4a0dcaba73097756c5f0172da07/ids_lv1.txt) | 基础 17，扩展 121。与上游文件、[MIT 声明](https://huggingface.co/Barium3/Bimo/blob/main/NOTICE-Yi-Bai.txt)一致 | 分发相应资源时随附声明，单独分发的缓存和导出目录也需核对 |
 | [GF 0023—2020](https://www.moe.gov.cn/jyb_sjzl/ziliao/A19/202103/W020210318300204215237.pdf#page=1) | 8,105 条五类笔画编码，已与本地提取表核对 | 单独确认提取、改编和成表再分发范围 |
 | 评测 | 独立检索参考和 PP-OCRv6 | 参考样本、原型和 OCR 权重不随包分发 |
-| 浏览器 | 两份示例共享 p5.js 1.11.3，JS 和 LGPL 2.1 许可与官方包逐字节一致。四个 Wasm 由仓库内 C 源码编译 | 保留声明，落实相应源码提供方式，见 [JS 清单](https://github.com/barium3/Bimo/blob/main/js/THIRD_PARTY.md) |
+| 浏览器 | 四个 Wasm 内核由仓库内 C 源码编译 | 随包保留内核源码和 MIT 许可证 |
 
 CASIA 推荐引用 C.-L. Liu、F. Yin、D.-H. Wang、Q.-F. Wang，*CASIA online and offline Chinese handwriting databases*，ICDAR 2011，第 37–41 页。
 
-Python 的 PyTorch、NumPy、safetensors、huggingface_hub 与可选 Playwright、浏览器、Node.js、TypeScript 均外部安装。若未来捆绑依赖，需要按实际版本另行核查。原始文件 SHA-256 见[英文清单](THIRD_PARTY.md#verified-inputs)。
+Python 的 PyTorch、NumPy、safetensors、huggingface_hub 与浏览器、Node.js、TypeScript 均外部安装。若未来捆绑依赖，需要按实际版本另行核查。原始文件 SHA-256 见[英文清单](THIRD_PARTY.md#verified-inputs)。

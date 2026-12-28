@@ -2,33 +2,29 @@
 
 [English](README.md) · [接口类型](src/bimo.d.mts)
 
-`@barium3/bimo@0.1.0` 提供浏览器端中文手写轨迹生成。浏览器通过 ES Modules、Web Worker 和 WebAssembly SIMD 执行书写。单独使用 SDK 不依赖 p5.js、Python 或推理服务。包内有类型声明、四个 WASM 文件、内核源代码和两个 p5.js 示例。模型资源单独保管，包内没有权重、密钥或生成笔迹。
+`@barium3/bimo@0.1.0` 提供浏览器端中文手写轨迹生成。浏览器通过 ES Modules、Web Worker 和 WebAssembly SIMD 执行书写。推理无需 Python 或远程服务。包内提供类型声明、四个 WASM 文件和内核源码。模型资源单独保管，包内没有权重、密钥或生成笔迹。
 
 Bimo.js 自研代码采用 [MIT 许可证](LICENSE)。
 
 [Python SDK](https://github.com/barium3/Bimo/blob/main/README.zh-CN.md) · [模型文件](https://huggingface.co/Barium3/Bimo)
 
-## 从源码运行
+## 从源码测试与打包
 
 进入仓库的 `js/` 目录。使用带有五个资源包的本地目录，或使用已获授权的 Python 客户端执行 `python -m bimo --offline download` 输出的目录。
 
 ```sh
-node bin/bimo-serve.mjs --assets /path/to/bimo --port 53553
 node --test tests/api.test.mjs
 ```
 
 可选的 `npm run test:types` 需要安装 TypeScript。`npm run test:browser` 需要 Chrome 和资源目录，分别设置 `BIMO_CHROME` 和 `BIMO_TEST_ASSETS`。浏览器测试会把输出保存在忽略提交的 `results/` 中。使用 `pnpm pack` 创建私有压缩包。
 
-## 从本地包运行
+## 从本地包安装
 
 需要 Node.js 20 或更高版本和一个已经备好的 Bimo 资源目录。只在本机安装。以下命令中的路径按本地文件位置调整。
 
 ```sh
 npm install --offline --ignore-scripts ./barium3-bimo-0.1.0.tgz
-./node_modules/.bin/bimo-serve --assets /path/to/bimo --port 53553
 ```
-
-访问 [书写实验室](http://127.0.0.1:53553/) 或 [p5.js 极简示例](http://127.0.0.1:53553/minimal/)。命令行只监听 127.0.0.1，启动时校验资源，不包含写文件接口。macOS 可加 `--open`，`--solo` 用于模拟无跨源隔离的页面。改端口会切换缓存。首次访问实验室后，点右上角“本地缓存”，确认模型资源 7/7、离线页面已保存。可先点“预建默认索引”，也可以等首次组字时自动建立。
 
 七个文件相对于资源根目录的位置如下，校验值见 [pins.mjs](src/pins.mjs)。仅使用已授权的本机文件。SDK 不从外部模型站下载文件。
 
@@ -69,7 +65,7 @@ const longer = await restored.append('木')
 pen.close()
 ```
 
-使用能解析包名的构建工具时，可直接从 `@barium3/bimo` 导入。若构建工具没有自动处理嵌套的 Worker 或 WASM，使用上面的静态复制命令，并传入 `workerURL: '/bimo/worker.mjs'`。ES 模块使用 JavaScript MIME 类型，WASM 使用 `application/wasm`。页面允许加载同源脚本、Worker 和资源。在严格 CSP 下还需要允许 WebAssembly 编译。多线程依赖页面处于跨源隔离状态，示例服务已发送以下响应头。缺少隔离时自动用单线程内核。
+使用能解析包名的构建工具时，可直接从 `@barium3/bimo` 导入。若构建工具没有自动处理嵌套的 Worker 或 WASM，使用上面的静态复制命令，并传入 `workerURL: '/bimo/worker.mjs'`。ES 模块使用 JavaScript MIME 类型，WASM 使用 `application/wasm`。页面允许加载同源脚本、Worker 和资源。在严格 CSP 下还需要允许 WebAssembly 编译。多线程依赖页面处于跨源隔离状态，请在应用服务器设置以下响应头。缺少隔离时自动用单线程内核。
 
 ```text
 Cross-Origin-Opener-Policy: same-origin
@@ -96,8 +92,6 @@ for await (const {index, point} of pen.stream('山水')) {
 pen.close()
 ```
 
-[p5.js 极简代码](examples/minimal/sketch.mjs) 展示如何按起笔标志绘线。[完整实验室](examples/studio/sketch.mjs) 展示实时播放、手写起笔、续写和导出。所有方法和字段见 [TypeScript 声明](src/bimo.d.mts)。
-
 ## 缓存与离线
 
 | Bimo.load 选项 | 读取规则 |
@@ -121,7 +115,7 @@ pen.close()
 - 模型和符号表约 52.6 MiB，每份持久化索引另需约 137 MiB，另有浏览器存储开销。结构路径首次构建仍需临时内存。关闭持久化、配额不足或自定义风格未选择缓存时，当前完整投影表约 137 MiB 会留在内存中。原生字不触发新建索引。
 - `pen.stats.indexBytes` 统计当前投影表或驻留的索引块以及风格中心，不包含浏览器、模型、元数据和构建峰值。`pageReads` 和 `pageHits` 在当前索引实例上累计。`indexSource` 描述最近一次请求。模型加载命中数见 `pen.info.cache.hits`，存储异常见 `pen.stats.cache.warnings`。
 - `Bimo.cacheInfo()` 读取当前版本文件清单和索引提交记录，真正使用时再校验数据。`clearCache` 不影响已载入内存的数据和应用静态资源，建议先关闭同源正在工作的实例。浏览器可能因配额、用户清理或隐私模式而移除缓存。缓存中的模型可被同源代码读取，请使用受控的独立来源。
-- SDK 不主动注册 Service Worker。自建页面要彻底断网重开，还需自行缓存 HTML、所有模块、Worker、WASM 和渲染依赖。示例服务根页面会注册自己的 Service Worker，缓存完整示例和极简页。其作用域仅在此独立端口。清除整个站点数据会同时移除离线页面。更换程序版本后重新启动服务，联网到本机并刷新页面以更新静态文件。
+- SDK 通过 IndexedDB 管理模型和索引。应用如需在完全断网时重新打开，还需自行缓存 HTML、模块、Worker 和 WASM 文件。
 
 ## 首次构建和移动页面
 
@@ -131,12 +125,11 @@ pen.close()
 
 ```sh
 ./node_modules/.bin/bimo-index /path/to/bimo ./default.bimo
-./node_modules/.bin/bimo-serve --assets /path/to/bimo --index ./default.bimo --port 53553
 ```
 
 - `bimo-index` 使用 Node.js 在本机重现规划和求解，目标文件必须为新文件。文件约 138 MiB，包含特征顺序、风格中心、分块校验值和默认投影，没有新训练的参数或用户笔迹。SDK 安装包不含此文件。
-- 启动器的 `--index` 参数仅为两个示例提供这个可选文件。自建页面可调用 `Bimo.load({assets:'/assets/', indexURL:'/default.bimo'})`。只接受同源、无重定向的 Bimo 文件。不会自动搜索其他服务器。
+- 应用可调用 `Bimo.load({assets:'/assets/', indexURL:'/default.bimo'})`。只接受同源、无重定向的 Bimo 文件。不会自动搜索其他服务器。
 - 仅在 `cache:'auto'`、七个资源已保存、默认风格索引缺失且需要结构规划时使用。首次读取会传输完整文件，逐块校验并写入 IndexedDB。数据损坏时回到本地求解。浏览器已有索引时直接使用已有索引。检查 `pen.stats.indexSource`，对应 `built`、`bundle`、`indexeddb`、`memory` 和 `none`。
 - 在限流网络上，传输 138 MiB 可能比本机求解更慢。SDK 默认不指定 `indexURL`。自定义风格继续从冻结模型构建，无法复用默认投影。离线模式不会从服务器读取预建索引。
-- 两个演示在主指针为触控的环境下将推理线程上限设为 3，投影页内存上限为 4 MiB，画布像素密度最高为 2。SDK 自身的默认值仍为 6 线程和 16 MiB。无跨源隔离时为单推理通道，构建期间可另外启动一个临时 Worker 并传送小批原生规划。
-- 本地启动器只监听电脑的环回地址。移动设备上的 localhost 指向设备自身。嵌入移动页面时要在该页面同源提供模块和获准使用的资源，检查安全上下文、Worker、WASM SIMD 和 IndexedDB 配额。
+- 内存有限的设备可试用 `workers: 3` 和 `indexMiB: 4`，默认值为 6 线程和 16 MiB。无跨源隔离时为单推理通道，构建期间可另外启动一个临时 Worker 并传送小批原生规划。
+- 嵌入移动页面时要在该页面同源提供模块和获准使用的资源，检查安全上下文、Worker、WASM SIMD 和 IndexedDB 配额。

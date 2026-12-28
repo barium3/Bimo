@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "license": "MIT",
-  "description": "Bimo browser handwriting SDK with typed ES modules, SIMD inference and p5.js examples",
+  "description": "Bimo browser handwriting SDK with typed ES modules and WebAssembly SIMD inference",
   "type": "module",
   "engines": { "node": ">=20" },
   "main": "./src/bimo.mjs",
@@ -14,14 +14,13 @@
     "./worker.mjs": "./src/worker.mjs",
     "./package.json": "./package.json"
   },
-  "bin": { "bimo-serve": "./bin/bimo-serve.mjs", "bimo-copy": "./bin/bimo-copy.mjs", "bimo-index": "./bin/bimo-index.mjs" },
-  "files": ["src/*.mjs", "src/*.d.mts", "src/*.wasm", "bin/", "kernel/", "examples/minimal/", "examples/studio/", "LICENSE", "THIRD_PARTY.md", "README.md", "README.zh-CN.md"],
+  "bin": { "bimo-copy": "./bin/bimo-copy.mjs", "bimo-index": "./bin/bimo-index.mjs" },
+  "files": ["src/*.mjs", "src/*.d.mts", "src/*.wasm", "bin/bimo-copy.mjs", "bin/bimo-index.mjs", "kernel/", "LICENSE", "README.md", "README.zh-CN.md"],
   "scripts": {
-    "start": "node bin/bimo-serve.mjs",
     "test": "node --test tests/api.test.mjs",
-    "test:browser": "node tests/cache.mjs && node tests/recovery.mjs && node tests/ui.mjs",
+    "test:browser": "node tests/cache.mjs && node tests/recovery.mjs",
     "test:types": "node tests/typecheck.mjs",
     "build:wasm": "python3 kernel/build.py"
   },
-  "sideEffects": ["./src/worker.mjs","./src/loader.mjs","./src/lane.mjs","./src/builder.mjs","./examples/**/*.mjs"]
+  "sideEffects": ["./src/worker.mjs","./src/loader.mjs","./src/lane.mjs","./src/builder.mjs"]
 }

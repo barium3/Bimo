@@ -5,7 +5,7 @@ import {tmpdir} from 'node:os'
 import assert from 'node:assert/strict'
 const profile=mkdtempSync(join(tmpdir(),'bimo-restart-'))
 let origin,reference
-const bin=process.argv[2], report={installed:!!bin}
+const src=process.argv[2], report={installed:!!src}
 const load=mode=>`(async()=>{
   const start=performance.now()
   window.sdk=await import('./src/bimo.mjs')
@@ -49,6 +49,14 @@ async function measure(ctx,warm){
   const mix=await ev(write('山[沐⿰]水钰昕沐'))
   assert.deepEqual(mix.via.slice(0,3),['native','compose','native'])
   assert(mix.ink.every(ink=>ink.length>1))
+  const resumed=await ev(`(async()=>{
+    const line=await pen.write('山[沐⿰]水',{continuous:true})
+    const prefix=line.cut(.5,2)
+    const result=await pen.write('山[沐⿰]水',{prefix})
+    return {same:JSON.stringify(result[0].ink)===JSON.stringify(line[0].ink),
+      count:result.length,svg:result.toSVG().includes('<path'),given:result[1].given}
+  })()`)
+  assert(resumed.same&&resumed.count===3&&resumed.svg&&resumed.given>0)
   const stress=await ev(`(async()=>{
     await pen.write(pen.structural.slice(0,64).join(''))
     return pen.stats
@@ -64,27 +72,8 @@ async function measure(ctx,warm){
   await ev('pen.close()')
 }
 try{
-  await session('bench.html',ctx=>measure(ctx,false),{bin,profile})
+  await session('bench.html',ctx=>measure(ctx,false),{src,profile})
   await session('bench.html',ctx=>measure(ctx,true),{profile,offline:origin})
-  // Both the browser process and the host have exited. Load a previously unvisited page.
-  await session('',async({ev,until,tab,urls})=>{
-    await until('document.querySelector("#write")?.disabled===false')
-    await ev('document.querySelector("#speed").value="20";document.querySelector("#text").value="山[沐⿰]水";document.querySelector("#write").click()')
-    await until('!document.querySelector("#json").disabled')
-    assert.match(await ev('document.querySelector("#route").textContent'),/组合 1/)
-    await ev('document.getElementById("cache").click()')
-    await until('document.querySelector("#hits").textContent.includes("命中 7")')
-    await tab('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false})
-    await wait(350)
-    report.offlineStudio=await ev('document.querySelector("dialog").innerText')
-    console.log(report.offlineStudio)
-    writeFileSync('results/storage.png',Buffer.from((await tab('Page.captureScreenshot',{format:'png'})).data,'base64'))
-    await ev('document.querySelector("#dismiss").click()')
-    await ev('location.assign("/minimal/")')
-    await until('location.pathname==="/minimal/" && document.querySelector("p")?.textContent.includes("3 字")')
-    report.offlineMinimal=await ev('document.querySelector("p").textContent')
-    assert(!urls.some(u=>/^https?:/.test(u)&&!u.startsWith(origin)))
-    report.match=true
-    writeFileSync('results/cache.json',JSON.stringify(report,null,2))
-  },{profile,offline:origin})
+  report.match=true
+  writeFileSync('results/cache.json',JSON.stringify(report,null,2))
 }finally{rmSync(profile,{recursive:true,force:true,maxRetries:3,retryDelay:100})}

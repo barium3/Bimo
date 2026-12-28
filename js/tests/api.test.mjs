@@ -10,7 +10,10 @@ const read=p=>readFileSync(new URL(p,import.meta.url))
 const row={char:'山',ink:[[0,0,1],[1,1,0],[.6,.5,1]],via:'native',style:'default',cap:false}
 const r=new Result([row],new Float32Array(128))
 test('package version and file inventory',()=>{
-  assert.equal(VERSION,JSON.parse(read('../package.json')).version)
+  const pkg=JSON.parse(read('../package.json'))
+  assert.equal(VERSION,pkg.version)
+  assert.deepEqual(Object.keys(pkg.bin).sort(),['bimo-copy','bimo-index'])
+  assert(pkg.files.every(path=>/^(src|kernel|bin)\/|^(LICENSE|README(?:\.zh-CN)?\.md)$/.test(path)))
   assert.equal(REVISION.length,24)
   assert.equal(Object.keys(FILES).length,7)
 })

@@ -108,7 +108,7 @@ class StyleSpace:
                        for axis in zip(*coords)])
 
     def save(self, point, path):
-        """Save a bare vector compatible with the CLI and preview imports."""
+        """Save a bare vector compatible with the CLI."""
         data = json.dumps(self.resolve(point), allow_nan=False)
         Path(path).write_text(data + "\n", encoding="utf-8")
 

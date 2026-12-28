@@ -5,7 +5,6 @@ from pathlib import Path
 
 from . import Bimo, BimoError, Layout, Result, StyleSpace, __version__, explore
 from .hub import download, resolve
-from .render import sample, svg
 
 
 def output_flags(p):
@@ -35,7 +34,6 @@ def parser():
     cmd.add_argument("--offline", action="store_true", help="never contact the Hub")
     cmd.add_argument("--json-errors", action="store_true", help="report execution errors as JSON on stderr")
     actions = cmd.add_subparsers(required=True, dest="command")
-    output_flags(actions.add_parser("example", help="draw a synthetic fixture without a model"))
     actions.add_parser("verify", help="verify installed resource manifests")
     fetch = actions.add_parser("download", help="cache and verify the frozen Bimo snapshot")
     fetch.add_argument("--repo-id", help="Hugging Face model ID")
@@ -69,9 +67,6 @@ def parser():
     layout = actions.add_parser("layout", help="reflow a saved record without loading a model")
     layout.add_argument("input", type=Path)
     layout_flags(layout)
-    demo = actions.add_parser("demo", help="open the local-only interactive preview")
-    demo.add_argument("--port", type=int, default=0)
-    demo.add_argument("--no-browser", action="store_true")
     return cmd
 
 
@@ -93,10 +88,6 @@ def main(argv=None):
         if args.command == "verify":
             print(json.dumps(resolve(args.assets, cache_dir=args.cache_dir, local_files_only=True).verify(), indent=2))
             return
-        if args.command == "demo":
-            from .web import serve
-            serve(Bimo.load(args.assets, threads=1, **options), args.port, not args.no_browser)
-            return
         space = StyleSpace()
         if args.command == "mix":
             points = [space.load(path) for path in args.points]
@@ -114,8 +105,6 @@ def main(argv=None):
             rows = Result.load(args.input)
             if spec:
                 rows = rows.layout(**spec)
-        elif args.command == "example":
-            rows = sample()
         else:
             style = space.load(args.style) if args.style else "default"
             if args.command == "explore":
@@ -144,16 +133,12 @@ def main(argv=None):
                              style=style if args.style else None)
             if args.save_style:
                 space.save(rows.style, args.save_style)
-        if isinstance(rows, Result):
-            if args.record:
-                rows.to_json(args.record)
-            if args.placed:
-                save(args.placed, rows.placed)
+        if args.record:
+            rows.to_json(args.record)
+        if args.placed:
+            save(args.placed, rows.placed)
         if args.svg:
-            if isinstance(rows, Result):
-                (rows.replay if args.replay else rows.to_svg)(args.svg)
-            else:
-                args.svg.write_text(svg(rows, replay=args.replay), encoding="utf-8")
+            (rows.replay if args.replay else rows.to_svg)(args.svg)
         if args.json:
             save(args.json, rows)
         if not any(getattr(args, name, None) for name in ("svg", "json", "record", "placed")):
