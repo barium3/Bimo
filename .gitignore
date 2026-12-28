@@ -35,3 +35,11 @@ dist/
 /private/
 /data/
 /outputs/
+!js/package.json
+*.bimo
+*.tgz
+node_modules/
+/js/private/
+/js/assets/
+/js/results/
+/js/artifacts/

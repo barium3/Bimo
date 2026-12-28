@@ -4,11 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bimo"
-version = "0.1.0rc4+hub.1"
+version = "0.1.0"
 description = "Offline Chinese handwriting trajectories and experimental component composition"
 readme = "README.md"
 requires-python = ">=3.11"
-license-files = ["LICENSE.md", "THIRD_PARTY.md"]
+classifiers = ["Private :: Do Not Upload"]
+license-files = ["LICENSE.md", "LICENSE.zh-CN.md", "THIRD_PARTY.md", "THIRD_PARTY.zh-CN.md", "notices/Yi-Bai.txt"]
 dependencies = []
 
 [project.optional-dependencies]

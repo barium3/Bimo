@@ -1,10 +1,22 @@
 # Bimo
 
-[中文说明](README.zh-CN.md) · [Model card](MODEL_CARD.md) · [API](docs/API.md) · [Research](docs/TRAINING.md) · [Release checklist](docs/RELEASE.md)
+[中文说明](README.zh-CN.md) · [Model card](MODEL_CARD.md) · [Python API](docs/API.md) · [Bimo.js](https://github.com/barium3/Bimo/tree/main/js) · [Research](docs/TRAINING.md) · [Release checklist](docs/RELEASE.md)
 
-Bimo generates Chinese handwriting as ordered pen movements. It writes native characters, composes parts such as `⿰氵木` experimentally, and lets you explore a 128-dimensional style space. Output can be replayed, inspected and exported. Glyphs are independent by default. RC4 adds offline typesetting and reusable records alongside experimental continuous writing and partial handwriting completion.
+Bimo generates Chinese handwriting as ordered pen movements. It writes native characters, composes parts such as `⿰氵木` experimentally, and lets you explore a 128-dimensional style space. Output can be replayed, inspected and exported. Glyphs are independent by default. The SDK includes offline typesetting and reusable records alongside experimental continuous writing and partial handwriting completion.
 
-**Local client 0.1.0rc4+hub.1 targets the frozen RC4 model.** This repository contains code, tests and a synthetic example. Check [licensing status](LICENSE.md) and [third-party sources](THIRD_PARTY.md) before any distribution. The weights are private. Explicit local paths always take priority. Without a path or BIMO_HOME, model loading can download the pinned revision on a cache miss.
+**Local client 0.1.0 targets the frozen Bimo model.** This repository contains code, tests and a synthetic example. Check [licensing status](LICENSE.md) and [third-party sources](THIRD_PARTY.md) before any distribution. The weights are private. Explicit local paths always take priority. Without a path or BIMO_HOME, model loading can download the pinned revision on a cache miss.
+
+**Private build 0.1.0** · Python 3.11+ and Bimo.js for modern browsers. Install in a new environment from this checkout. [The PyPI project named bimo](https://pypi.org/project/bimo/) is an unrelated terminal UI library. Avoid installing by name.
+
+## Run the p5.js demos
+
+After the private download below, use Node.js 20+ from the repository root. The browser performs inference locally. The server shares the seven pinned files on loopback only. Keep Hub credentials out of the page.
+
+```sh
+node js/bin/bimo-serve.mjs --assets "$(python -m bimo --offline download)" --port 53553
+```
+
+Open the [studio](http://127.0.0.1:53553/) or [minimal sketch](http://127.0.0.1:53553/minimal/). See the [browser guide](https://github.com/barium3/Bimo/blob/main/js/README.md) for the typed API, offline cache, index preparation and mobile limits. The Python source distribution and browser package are built separately.
 
 ## Try it without weights
 
@@ -30,7 +42,7 @@ python -m bimo --offline verify
 python -m bimo --offline write '山水' --svg ink.svg
 ```
 
-`Bimo.load()` uses a supplied directory, BIMO_HOME or the cached RC4 snapshot in that order. It can populate the cache automatically. To bypass BIMO_HOME and require a cached snapshot, use `Bimo.from_pretrained("Barium3/Bimo", local_files_only=True)`. Set `HF_HUB_OFFLINE=1` to disable Hub downloads. Inference always runs locally. Never commit tokens or model files.
+`Bimo.load()` uses a supplied directory, BIMO_HOME or the cached Bimo snapshot in that order. It can populate the cache automatically. To bypass BIMO_HOME and require a cached snapshot, use `Bimo.from_pretrained("Barium3/Bimo", local_files_only=True)`. Set `HF_HUB_OFFLINE=1` to disable Hub downloads. Inference always runs locally. Never commit tokens or model files.
 
 ## Generate trajectories
 

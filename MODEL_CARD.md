@@ -1,4 +1,6 @@
-# Bimo 0.1.0rc4
+# Bimo 0.1.0
+
+[简体中文](MODEL_CARD.zh-CN.md)
 
 **Local research candidate.** Chinese handwriting trajectories with independent glyphs, experimental continuous layout and prefix completion. The release decision for code, weights, default coordinates, reference data and examples is recorded separately. See [licensing status](LICENSE.md).
 
@@ -29,13 +31,13 @@ The native labels were included when fitting the planner. The missing-character 
 
 The port was checked for equality of traces and stop flags with the frozen build in a matched CPU environment. See [verification](docs/RELEASE.md). Reproducing these outputs and measuring recognition are different tests.
 
-## RC4 page layout
+## Bimo page layout
 
-RC4 retains the frozen backbone, planner, style and symbol packs. No parameters were fitted for this update. The optional layout layer positions and scales existing glyphs on a canvas after decoding. It preserves raw model coordinates for continuation. Layout can correct spacing and line breaks. It cannot restore missing strokes, turn a truncated output into a completed glyph or improve the underlying recognition measurements.
+Bimo retains the frozen backbone, planner, style and symbol packs. No parameters were fitted for this update. The optional layout layer positions and scales existing glyphs on a canvas after decoding. It preserves raw model coordinates for continuation. Layout can correct spacing and line breaks. It cannot restore missing strokes, turn a truncated output into a completed glyph or improve the underlying recognition measurements.
 
-## RC3 experiments
+## Continuous writing and completion
 
-These inference changes use the same frozen parameters as RC2. On one CPU installation, 267 native glyph positions across three style coordinates matched the original stream decoder for coordinates, lifts, row indices, number of supplied points and cap flags. This includes complete, partial and translated multi-line inputs.
+These inference changes use the same frozen parameters as independent writing. On one CPU installation, 267 native glyph positions across three style coordinates matched the original stream decoder for coordinates, lifts, row indices, number of supplied points and cap flags. This includes complete, partial and translated multi-line inputs.
 
 A local diagnostic used 32 native and 32 non-native targets from the existing evaluation set plus explicit formulas for eight of those non-native targets. Four style coordinates gave 288 positions in mixed runs. Of these, 28 reached the point limit. In a separate 864 single-glyph continuations from held-out handwriting at 25%, 50% and 75% of the points, all supplied points were retained, 810 cases added motion and stopped normally, 51 hit the limit and 3 added no motion. These repeated cases are not independent tests of generalization. The short mixed runs and a separate 100-character passage showed strong sensitivity to style. On the latter the four cap counts were 24, 8, 0 and 2. These samples do not establish human readability or production readiness.
 

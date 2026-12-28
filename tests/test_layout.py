@@ -1,4 +1,4 @@
-"""Offline composition invariants and opt-in RC4 endpoint tests."""
+"""Offline composition invariants and opt-in Bimo endpoint tests."""
 from contextlib import redirect_stdout
 import io
 import json

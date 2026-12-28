@@ -100,8 +100,21 @@ class HubTests(TestCase):
         self.assertEqual(ctx.exception.code, "incomplete_snapshot")
         self.writer.assert_not_called()
 
+    def test_version_alias_and_incompatible_descriptor(self):
+        from bimo import __version__
+        self.assertEqual(hub.TAG, "v" + __version__)
+        self.assertEqual(hub.MODEL_VERSION, __version__)
+        index = self.path / "bimo.json"
+        manifest = json.loads(index.read_text())
+        for bad in ("0.1.1", None, 1, "", "0.1.0-other"):
+            index.write_text(json.dumps(dict(manifest, version=bad)))
+            with patch.object(hub, "RELEASE_SHA256", digest(index)):
+                with self.assertRaises(ResourceError) as ctx:
+                    hub.verify_snapshot(self.path)
+                self.assertEqual(ctx.exception.code, "version_mismatch")
+
     def test_invalid_revision(self):
-        for version in ("main", "v0.1.0-rc.3", "../../unexpected"):
+        for version in ("main", "v0.0.9", "../../unexpected"):
             with self.assertRaises(ResourceError) as ctx:
                 Bimo.from_pretrained("test/Bimo", revision=version)
             self.assertEqual(ctx.exception.code, "version_mismatch")

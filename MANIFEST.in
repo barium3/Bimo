@@ -8,3 +8,5 @@ global-exclude *.safetensors *.pt *.npz *.json *.py[cod] .DS_Store
 prune assets
 prune private
 recursive-include training *.py
+include LICENSE.zh-CN.md MODEL_CARD.zh-CN.md THIRD_PARTY.zh-CN.md
+include notices/Yi-Bai.txt

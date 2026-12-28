@@ -1,4 +1,6 @@
-# Local candidate checklist
+# Bimo 0.1.0 private review
+
+[简体中文](RELEASE.zh-CN.md) · [Rights register](../THIRD_PARTY.md)
 
 The local Hub client supports authenticated download of one frozen model revision. There is no publishing or automatic upload job. Use HF_HUB_OFFLINE=1 with a verified cache or set BIMO_HOME to the local assets for disconnected runs. Do not distribute the checkout or any pack until its respective reviews are complete.
 
@@ -34,3 +36,15 @@ The first suite can run without any inference dependencies. The integration suit
 - [ ] Check target operating systems and package naming. Verify a blank-environment installation against the final public artifacts.
 - [ ] Build from a clean tagged revision, check repository history and package contents, then record external archive hashes. Do not ship browser test outputs, private caches, research ZIPs or server operations files.
 - [ ] Decide whether to offer inference-only source, specified research access or a broader release. Full training reproducibility needs separate validation with authorized source data.
+
+## Integration checks
+
+The Python and browser SDKs share the same frozen model. Re-export verified 220 backbone and 12 planner tensors. Five packs matched byte for byte. The four Wasm kernels rebuilt identically. Updating the default projection header preserved its numerical payload. No training took place.
+
+On macOS arm64, the private checks covered the Python API and preview, the typed browser package, Chrome storage recovery and offline restart, simulated touch and desktop WKWebView. Use an absolute BIMO_TEST_ASSETS path and run `node --test tests/api.test.mjs`, `node tests/typecheck.mjs` and `npm run test:browser` from the Git checkout's js directory. TypeScript and Chrome are separate prerequisites. Device checks for iOS and Android remain open.
+
+The browser output matched the preceding implementation byte for byte in 406 main and 79 page batches. Against frozen Python references, 8,194 of 8,196 vocabulary units matched stroke starts, caps and metadata with maximum coordinate error below 0.001. This covers 3,961 native units and 4,235 missing Han labels. The known batch exceptions are 蛇 and 䦃. All 370 page positions passed. Of the 8,105 standard Han labels, 133 reached the 550-point limit. See [the evaluation limits](../MODEL_CARD.md).
+
+The default output for 3,876 native Han labels was screened against 3,000,178 same-label pairs across training, validation and both reference pools. No pair matched point count and all stroke starts with every coordinate within 1/128 after origin alignment and scaling. Other styles, transformed copies, passage overlap and writer association require further review. This screen cannot establish consent, anonymity or legibility.
+
+Keep public release on hold. [An unrelated project owns the PyPI name](https://pypi.org/project/bimo/). Confirm distribution names and registry access before any publication. Both package manifests retain private distribution safeguards.

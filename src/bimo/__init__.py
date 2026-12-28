@@ -7,6 +7,6 @@ from .result import Result
 from .style import StyleSpace, explore, vector
 from .syntax import formula, units
 
-__version__ = "0.1.0rc4+hub.1"
+__version__ = "0.1.0"
 __all__ = ["Bimo", "Layout", "BimoError", "ResourceError", "StyleError", "Resources", "Result",
            "StyleSpace", "explore", "vector", "formula", "units"]

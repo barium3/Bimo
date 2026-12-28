@@ -1,5 +1,7 @@
 # Research and training notes
 
+[简体中文](TRAINING.zh-CN.md)
+
 The inference package does not import the scripts in `training/`. They are separate research entry points in the source distribution. This candidate includes a reference optimization path and forward checks. It does not include the acquisition, alignment and filtering pipeline from raw private records, an accelerator-specific historical execution engine, or the original dataset. Full training reproduction has not been certified.
 
 ## Rehearsal without any study data

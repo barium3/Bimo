@@ -55,7 +55,7 @@ class Bimo:
     def __init__(self, resources, space, point, net, vocab):
         self.assets = resources
         self.style = space
-        self.styles = space  # rc1 alias
+        self.styles = space  # compatibility alias
         self._point = point
         self._net = net
         self._vocab = vocab
