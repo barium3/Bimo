@@ -7,7 +7,7 @@ from copy import deepcopy
 from .errors import BimoError
 from .layout import Layout
 from .prefix import prepare
-from .resources import FAMILY, Resources
+from .resources import FAMILY
 from .result import Result
 from .style import StyleSpace, explore
 from .syntax import Formula, formula, units
@@ -19,9 +19,24 @@ class Bimo:
     """CPU writer with independent glyphs and optional causal page decoding."""
 
     @classmethod
-    def load(cls, assets=None, *, style="default", threads=None):
-        """Load the backbone. Passing threads explicitly changes PyTorch's thread pool."""
-        resources = Resources(assets)
+    def load(cls, assets=None, *, style="default", threads=None, cache_dir=None,
+             local_files_only=False, token=None):
+        """Load a directory, BIMO_HOME or the pinned Hub snapshot, in that order."""
+        from .hub import resolve
+        resources = resolve(assets, cache_dir=cache_dir, local_files_only=local_files_only, token=token)
+        return cls._load(resources, style, threads)
+
+    @classmethod
+    def from_pretrained(cls, repo_id=None, *, revision=None, cache_dir=None, local_files_only=False,
+                        force_download=False, token=None, style="default", threads=None):
+        """Use a verified Hub snapshot even if BIMO_HOME points to local assets."""
+        from .hub import download
+        resources = download(repo_id, revision=revision, cache_dir=cache_dir, token=token,
+                             local_files_only=local_files_only, force_download=force_download)
+        return cls._load(resources, style, threads)
+
+    @classmethod
+    def _load(cls, resources, style, threads):
         resources.require("base")
         space = StyleSpace(resources)
         point = space.resolve(style)

@@ -4,7 +4,7 @@
 
 Bimo 接收文字或部件表达式，逐点生成带提笔标记的轨迹。你可以回放笔迹，导出 SVG 和 JSON，也可以从唯一的默认坐标出发，探索 128 维风格空间。默认每字独立起笔。结构组字、连续书写和前缀续写为实验功能。
 
-**当前版本为本地候选版 0.1.0rc4。** 代码与资源分开存放。仓库内不带模型参数、真人样本、默认向量或拆字表。分发前请先核对[许可状态](LICENSE.md)及[第三方资料](THIRD_PARTY.md)。
+**当前本地客户端为 0.1.0rc4+hub.1，匹配冻结的 RC4 模型。** 代码与资源分开存放。仓库内不带模型参数、真人样本、默认向量或拆字表。分发前请先核对[许可状态](LICENSE.md)及[第三方资料](THIRD_PARTY.md)。
 
 ## 无权重体验
 
@@ -18,9 +18,32 @@ python -m unittest discover -s tests -v
 
 浏览器打开 example.svg 可以看到用几何线段手工编写的“山”。这是回放格式示例，不代表模型效果。解析部件、检查向量和渲染轨迹都能脱离模型运行。
 
+## 私有模型与离线推理
+
+此版本从 [Barium3/Bimo](https://huggingface.co/Barium3/Bimo) 读取 RC4 的私有资源。首次下载需有仓库访问权限。以下命令从本地源码安装，使用 Hugging Face 官方客户端登录。
+
+```sh
+python -m pip install '.[inference]'
+hf auth login
+python -m bimo download
+python -m bimo --offline verify
+python -m bimo --offline write '山水' --svg ink.svg
+```
+
+```python
+from bimo import Bimo
+
+pen = Bimo.load(threads=1)
+pen.write("清风徐来", continuous=True).replay("清风.svg")
+offline = Bimo.from_pretrained("Barium3/Bimo", local_files_only=True, threads=1)
+offline.write("山水").to_svg("山水.svg")
+```
+
+没有指定本地目录时，`Bimo.load()` 优先查缓存，在缺少文件时自动下载，预下载步骤可以省略。推理完全在本机完成。SDK 固定模型提交，检查版本、资源依赖与文件摘要。输入文字和生成结果不会发送给 Hugging Face。设置 `HF_HUB_OFFLINE=1` 或 `BIMO_OFFLINE=1` 禁止下载。详见[下载和缓存](docs/API.md#下载和缓存)。
+
 ## 加载本地模型
 
-推理需要 NumPy、PyTorch 和 safetensors。已安装依赖时可直接使用上面的包。也可以从本机轮子目录离线安装推理依赖。将下方示例的目录替换为本地路径。
+推理需要 NumPy、PyTorch 和 safetensors。已安装依赖时可直接使用上面的包。下方离线安装命令需要轮子目录同时包含 huggingface_hub 及其依赖。使用显式本地路径时也可以单独安装三个推理依赖和基础包，无需 Hub 客户端。将下方示例的目录替换为本地路径。
 
 ```sh
 python -m pip install --no-index --find-links /path/to/wheels --no-build-isolation '.[inference]'

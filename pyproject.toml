@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "bimo"
-version = "0.1.0rc4"
+version = "0.1.0rc4+hub.1"
 description = "Offline Chinese handwriting trajectories and experimental component composition"
 readme = "README.md"
 requires-python = ">=3.11"
@@ -12,7 +12,8 @@ license-files = ["LICENSE.md", "THIRD_PARTY.md"]
 dependencies = []
 
 [project.optional-dependencies]
-inference = ["numpy>=1.26", "torch>=2.7", "safetensors>=0.5"]
+inference = ["numpy>=1.26", "torch>=2.7", "safetensors>=0.5", "huggingface_hub>=1.0,<3"]
+hub = ["huggingface_hub>=1.0,<3"]
 style = ["numpy>=1.26"]
 
 [project.scripts]

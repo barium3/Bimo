@@ -1,9 +1,10 @@
-"""Bimo's offline command line."""
+"""Bimo command line. Local asset paths and offline mode never download weights."""
 import argparse
 import json
 from pathlib import Path
 
-from . import Bimo, BimoError, Layout, Resources, Result, StyleSpace, __version__, explore
+from . import Bimo, BimoError, Layout, Result, StyleSpace, __version__, explore
+from .hub import download, resolve
 from .render import sample, svg
 
 
@@ -30,10 +31,16 @@ def parser():
     cmd = argparse.ArgumentParser(prog="bimo", description=__doc__)
     cmd.add_argument("--version", action="version", version=f"Bimo {__version__}")
     cmd.add_argument("--assets", type=Path, help="local resource root (or set BIMO_HOME)")
+    cmd.add_argument("--cache-dir", type=Path, help="Hugging Face cache root")
+    cmd.add_argument("--offline", action="store_true", help="never contact the Hub")
     cmd.add_argument("--json-errors", action="store_true", help="report execution errors as JSON on stderr")
     actions = cmd.add_subparsers(required=True, dest="command")
     output_flags(actions.add_parser("example", help="draw a synthetic fixture without a model"))
     actions.add_parser("verify", help="verify installed resource manifests")
+    fetch = actions.add_parser("download", help="cache and verify the frozen RC4 snapshot")
+    fetch.add_argument("--repo-id", help="Hugging Face model ID")
+    fetch.add_argument("--revision", help="RC4 tag or exact Hub commit")
+    fetch.add_argument("--force", action="store_true", help="refresh a damaged cache")
     move = actions.add_parser("explore", help="export a style coordinate without loading the model")
     move.add_argument("--seed", type=int, required=True)
     move.add_argument("--amount", type=float, required=True)
@@ -76,14 +83,21 @@ def main(argv=None):
     cmd = parser()
     args = cmd.parse_args(argv)
     try:
-        space = StyleSpace(Resources(args.assets) if args.assets else None)
+        options = dict(cache_dir=args.cache_dir, local_files_only=args.offline)
+        if args.command == "download":
+            if args.assets:
+                raise BimoError("Use --cache-dir for downloads, not --assets.")
+            downloaded = download(args.repo_id, revision=args.revision, force_download=args.force, **options)
+            print(downloaded.root)
+            return
         if args.command == "verify":
-            print(json.dumps(Resources(args.assets).verify(), indent=2))
+            print(json.dumps(resolve(args.assets, cache_dir=args.cache_dir, local_files_only=True).verify(), indent=2))
             return
         if args.command == "demo":
             from .web import serve
-            serve(Bimo.load(args.assets, threads=1), args.port, not args.no_browser)
+            serve(Bimo.load(args.assets, threads=1, **options), args.port, not args.no_browser)
             return
+        space = StyleSpace()
         if args.command == "mix":
             points = [space.load(path) for path in args.points]
             space.save(space.mix(points, args.weights), args.out)
@@ -105,6 +119,8 @@ def main(argv=None):
         else:
             style = space.load(args.style) if args.style else "default"
             if args.command == "explore":
+                if not args.style:
+                    space = StyleSpace(resolve(args.assets, **options))
                 space.save(explore(space.resolve(style), seed=args.seed, amount=args.amount), args.out)
                 return
             prefix = None
@@ -121,7 +137,7 @@ def main(argv=None):
                 prefix = Result.from_dict(prefix)
                 if not args.style:
                     style = prefix.style
-            pen = Bimo.load(args.assets, style=style, threads=1)
+            pen = Bimo.load(args.assets, style=style, threads=1, **options)
             rows = pen.write(args.text, map_punctuation=args.map_punctuation, layout=spec or None,
                              continuous=args.continuous, prefix=prefix,
                              partial=False if args.complete_prefix else None,

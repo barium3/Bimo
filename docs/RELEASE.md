@@ -1,6 +1,6 @@
 # Local candidate checklist
 
-This checkout has no publisher, upload job or remote model downloader. All examples read local files. Do not distribute the checkout or any pack until its respective reviews are complete.
+The local Hub client supports authenticated download of one frozen model revision. There is no publishing or automatic upload job. Use HF_HUB_OFFLINE=1 with a verified cache or set BIMO_HOME to the local assets for disconnected runs. Do not distribute the checkout or any pack until its respective reviews are complete.
 
 ## Environment
 

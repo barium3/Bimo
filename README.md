@@ -4,7 +4,7 @@
 
 Bimo generates Chinese handwriting as ordered pen movements. It writes native characters, composes parts such as `⿰氵木` experimentally, and lets you explore a 128-dimensional style space. Output can be replayed, inspected and exported. Glyphs are independent by default. RC4 adds offline typesetting and reusable records alongside experimental continuous writing and partial handwriting completion.
 
-**0.1.0rc4 is a local candidate.** This repository contains code, tests and a synthetic example. Check [licensing status](LICENSE.md) and [third-party sources](THIRD_PARTY.md) before any distribution. No public checkpoint downloads or automatic network requests are configured.
+**Local client 0.1.0rc4+hub.1 targets the frozen RC4 model.** This repository contains code, tests and a synthetic example. Check [licensing status](LICENSE.md) and [third-party sources](THIRD_PARTY.md) before any distribution. The weights are private. Explicit local paths always take priority. Without a path or BIMO_HOME, model loading can download the pinned revision on a cache miss.
 
 ## Try it without weights
 
@@ -17,6 +17,20 @@ python -m unittest discover -s tests -v
 ```
 
 Open the SVG locally. The demonstration uses a few geometric strokes created in code. It exercises rendering without representing a model prediction. Structure parsing, vector validation and SVG output need only the Python standard library.
+
+## Private model and offline inference
+
+The private [Barium3/Bimo](https://huggingface.co/Barium3/Bimo) repository requires access for the first download. Install the client from this checkout. Authentication uses the official Hugging Face CLI.
+
+```sh
+python -m pip install '.[inference]'
+hf auth login
+python -m bimo download
+python -m bimo --offline verify
+python -m bimo --offline write '山水' --svg ink.svg
+```
+
+`Bimo.load()` uses a supplied directory, BIMO_HOME or the cached RC4 snapshot in that order. It can populate the cache automatically. To bypass BIMO_HOME and require a cached snapshot, use `Bimo.from_pretrained("Barium3/Bimo", local_files_only=True)`. Set `HF_HUB_OFFLINE=1` to disable Hub downloads. Inference always runs locally. Never commit tokens or model files.
 
 ## Generate trajectories
 

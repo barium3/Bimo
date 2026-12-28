@@ -1,4 +1,4 @@
-# Bimo 接口 · 0.1.0rc4
+# Bimo 接口 · 0.1.0rc4+hub.1
 
 ## 一次调用，一份结果
 
@@ -16,7 +16,7 @@ result.replay("山水回放.svg")
 result.to_json("完整记录.json")
 ```
 
-`Bimo.load(assets=None, *, style="default", threads=None)` 先读本地 assets 路径，否则读 BIMO_HOME，不联网。指定 threads 会改变 PyTorch 进程的线程数。精确回归用单线程，并保持相同版本、硬件和输入批次。
+`Bimo.load(assets=None, *, style="default", threads=None, cache_dir=None, local_files_only=False, token=None)` 依次选择显式目录、BIMO_HOME、Hugging Face 缓存。指定本地目录后若文件缺失会报错，绝不自动切换到远端。指定 threads 会改变 PyTorch 进程的线程数。精确回归用单线程，并保持相同版本、硬件和输入批次。
 
 `pen.write(text, *, style=None, continuous=None, prefix=None, partial=None, map_punctuation=None, max_glyphs=None, layout=None, **placement)` 返回 `bimo.Result`。新写默认逐字解码，关闭标点映射，使用当前风格。传入完整记录时，省略的选项可从记录继承。
 
@@ -36,6 +36,34 @@ result.to_json("完整记录.json")
 **完整记录会保存输入文字和风格向量。** 如只需要轨迹，请使用数组格式。修改结果列表及其字典会改变后续导出的内容，元数据仍描述原始请求。录入数据后建议先保存原始记录。
 
 每个字的 `ink` 由 [x, y, pen_start] 组成。x 向右，y 向下。1 表示移动到新笔画的起点，0 表示从前点连线。默认每个字从局部原点开始，SVG 分格等比居中。行文和续写共用页面坐标，SVG 保持相对落位。动画仅用于回放，没有真实计时与压力信息。
+
+## 下载和缓存
+
+```python
+from bimo import Bimo
+from bimo.hub import download
+
+# 只下载和验收，不加载神经网络
+snapshot = download(cache_dir="./model-cache")
+print(snapshot.root)
+pen = Bimo.load(cache_dir="./model-cache", local_files_only=True, threads=1)
+other = Bimo.from_pretrained("Barium3/Bimo", revision="v0.1.0-rc.4",
+                             cache_dir="./model-cache", local_files_only=True)
+```
+
+- 安装 `.[inference]` 提供推理和下载功能。只准备缓存可安装 `.[hub]`。首次下载私有模型需事先 `hf auth login`，也可使用环境变量 HF_TOKEN。传入 token 时仅用于联网请求。避免将实际令牌写入源码、参数日志和分享的文件。
+- `Bimo.load()` 在无显式目录且未设置 BIMO_HOME 时自动查缓存。`Bimo.from_pretrained(repo_id=None, *, revision=None, cache_dir=None, local_files_only=False, force_download=False, token=None, style="default", threads=None)` 总是走缓存与 Hub 路径，忽略 BIMO_HOME。预下载函数 `bimo.hub.download` 返回校验通过的 Resources。
+- 官方模型为 `Barium3/Bimo`，RC4 标签映射到固定提交 `542d77e85394d3f308589e56c58b58c09b2003be`。可用 BIMO_REPO_ID 指定同一快照的镜像。支持 RC4 标签或完整提交哈希，不追随 main。程序只请求 14 个推理文件，包括 5 份清单及 bimo.json。所有资源都缓存后，未编码字和部件组合也能离线使用。
+- SDK 内置 bimo.json 的 SHA-256。校验链覆盖模型族、版本、每份资源清单、跨包依赖和文件内容。检测到不一致会停止加载。原始本地分包目录可以不带 bimo.json，仍按本地包的依赖和校验规则处理。
+- 默认使用 Hugging Face 标准缓存，`cache_dir` 与命令行 `--cache-dir` 指向缓存根目录。`BIMO_HOME` 则直接指向包含 base 等子目录的资源目录。搬迁时请复制完整的实际文件，注意缓存内可能有符号链接。
+- `--offline`、`local_files_only=True`、`BIMO_OFFLINE=1` 或 `HF_HUB_OFFLINE=1` 均可禁止下载。缓存完好时不请求版本更新，也无需有效登录。`verify` 始终仅校验本地。缓存不全可联网执行 `bimo download` 补齐。缓存损坏可联网执行 `bimo download --force` 重新下载。已下载的私有文件仍保存在本机，退出登录不会清除它们。
+
+```sh
+bimo --cache-dir ./model-cache download
+bimo --cache-dir ./model-cache --offline verify
+bimo --cache-dir ./model-cache --offline write '山[⿰氵木]水' --svg out.svg
+bimo --cache-dir ./model-cache --offline demo
+```
 
 ## 整幅排版
 
@@ -126,7 +154,7 @@ print(longer.completed, longer.truncated, longer.warnings)
 
 - `append("新文字")` 只接收要追加的文字，返回新结果。`pen.write(..., prefix=...)` 需要完整目标文字。两者默认沿用记录中的风格、连续书写模式、标点映射和排版，可显式传参覆盖。独立字按字保留，连续书写重建前文状态。新写部分可能因预读变化而与一次写完整句有差异。
 - `cut(fraction, unit=None)` 按点数保留指定字开头的比例，向下取整且至少保留一点。比例大于 0 且不超过 1。unit 从 1 开始，默认最后一字。保留此前的整字，移除后文。真正截短的字记录为 unfinished。
-- `Result.load(path)` 和 `Result.from_dict(record)` 检查原始轨迹，重算排版。可读取 RC3 完整记录。没有绑定 pen 时，追加文字会根据 BIMO_HOME 加载本地资源。若需控制运行环境，传入 `pen=pen`。
+- `Result.load(path)` 和 `Result.from_dict(record)` 检查原始轨迹，重算排版。可读取 RC3 完整记录。没有绑定 pen 时，追加文字会使用 Bimo.load 的默认资源查找顺序。若需控制运行环境，传入 `pen=pen`。
 - `truncated` 表示有字触及点数上限。`completed` 表示未发现触顶、切开的半字或半字续写没有新增落笔运动等问题，不能判断识别率或书写质量。`warnings` 给出 point_limit、unfinished、no_new_motion 等提示。排版缩小不影响 completed。
 
 `base_revision` 和 `planner_revision` 保存经过校验的资源清单 SHA-256，后者在纯原生请求中为 null。规划器清单还绑定基础包和符号包。复现时应保留同一组资源，包括使用过的可选扩展拆分表。不同运行环境和批次可能改变输出。保留原始轨迹即可直接渲染，不依赖再次推理。
@@ -185,7 +213,7 @@ except BimoError as e:
 | invalid_formula、unsupported_character、unsupported_space、unsupported_punctuation | 结构式、缺字、空白、标点选项 |
 | invalid_layout、layout_overflow、invalid_record | 排版参数、严格模式空间不足或保存的记录无效 |
 | invalid_prefix | 点格式、点数、目标字名、行号或前缀模式不匹配 |
-| invalid_style、resource_error | 风格参数或本地资源完整性 |
+| hub_unavailable、hub_access、download_failed | 缺少依赖、无私有仓库访问权限或下载失败 |\n| offline、cache_error、incomplete_snapshot、version_mismatch | 禁止联网、缓存读取异常、资源不全或版本不匹配 |\n| invalid_style、resource_error | 风格参数或本地资源完整性 |
 | composition_failed、planning_failed、numeric_error | 部件证据、规划过程、数值异常 |
 | invalid_request、invalid_size、unsupported_media_type、forbidden、not_found | 选项或 HTTP 请求 |
 | execution_error | 命令行执行时的其他环境或文件错误 |
