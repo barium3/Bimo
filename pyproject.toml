@@ -6,12 +6,18 @@ build-backend = "setuptools.build_meta"
 name = "bimo-ink"
 version = "0.1.0"
 description = "Offline Chinese handwriting trajectories and experimental component composition"
-readme = "README.md"
+readme = "docs/PYPI.md"
 requires-python = ">=3.11"
 license = "MIT"
-classifiers = ["Private :: Do Not Upload"]
+classifiers = ["Programming Language :: Python :: 3", "Topic :: Scientific/Engineering :: Artificial Intelligence"]
 license-files = ["LICENSE", "docs/MIT.zh-CN.md"]
 dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/barium3/Bimo"
+Documentation = "https://github.com/barium3/Bimo/blob/main/docs/API.md"
+Issues = "https://github.com/barium3/Bimo/issues"
+"Model weights" = "https://huggingface.co/Barium3/Bimo"
 
 [project.optional-dependencies]
 inference = ["numpy>=1.26", "torch>=2.7", "safetensors>=0.5", "huggingface_hub>=1.0,<3"]

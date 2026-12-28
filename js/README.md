@@ -1,12 +1,21 @@
 # Bimo.js · 0.1.0
 
-[简体中文](README.zh-CN.md) · [TypeScript reference](src/bimo.d.mts)
+[简体中文](https://github.com/barium3/Bimo/blob/main/js/README.zh-CN.md) · [TypeScript reference](https://github.com/barium3/Bimo/blob/main/js/src/bimo.d.mts)
 
-Write Chinese pen trajectories in a browser. The engine uses ES modules, workers and WebAssembly SIMD. Inference runs locally, including component planning and continuation. The SDK archive contains no model files. Bimo.js uses the [MIT License](LICENSE).
+Write Chinese pen trajectories in a browser. The engine uses ES modules, workers and WebAssembly SIMD. Inference runs locally, including component planning and continuation. The SDK archive contains no model files. Bimo.js uses the [MIT License](https://github.com/barium3/Bimo/blob/main/js/LICENSE).
 
 [Python SDK](https://github.com/barium3/Bimo) · [Model files](https://huggingface.co/Barium3/Bimo)
 
-## Install locally
+## Install
+
+Use Node.js 20 or later. Run these commands in your project, then [prepare the seven model files](https://github.com/barium3/Bimo#deployment) under `public/assets/`. Serve `public/` over HTTPS or on localhost.
+
+```sh
+npm install @barium3/bimo
+./node_modules/.bin/bimo-copy public/bimo
+```
+
+### Build from source
 
 Use Node.js 20+ for packaging. Run `pnpm pack` in the checkout’s `js` directory and install the resulting archive in your project.
 
@@ -14,7 +23,7 @@ Use Node.js 20+ for packaging. Run `pnpm pack` in the checkout’s `js` director
 npm install --offline --ignore-scripts ./barium3-bimo-0.1.0.tgz
 ```
 
-Follow the [browser deployment guide](https://github.com/barium3/Bimo#deployment) to download the seven model files. If you already have the Python cache, run `python -m bimo --offline download` to print its snapshot path. The SDK checks the [seven file hashes](src/pins.mjs).
+Follow the [browser deployment guide](https://github.com/barium3/Bimo#deployment) to download the seven model files. If you already have the Python cache, run `python -m bimo --offline download` to print its snapshot path. The SDK checks the [seven file hashes](https://github.com/barium3/Bimo/blob/main/js/src/pins.mjs).
 
 ## Use the SDK
 
@@ -71,7 +80,7 @@ For offline restarts, your application must also cache its HTML, modules, worker
 ### Optional default projection
 
 ```sh
-node bin/bimo-index.mjs /path/to/bimo ./default.bimo
+./node_modules/.bin/bimo-index /path/to/bimo ./default.bimo
 ```
 
 Use a fresh destination outside Git. Keep the optional 138 MiB index local. Rebuild older projections for this format. In your own app, set `indexURL: '/default.bimo'` for same-origin, redirect-free loading. Auto mode imports it only on a missing default index with all assets stored. Damaged data falls back to local computation. Custom styles require their own solver run. A constrained network can make preloading slower.

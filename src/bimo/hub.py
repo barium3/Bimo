@@ -48,7 +48,7 @@ def _client():
         from huggingface_hub import snapshot_download
         from huggingface_hub.errors import LocalEntryNotFoundError
     except ImportError as exc:
-        raise ResourceError("Install the Hub extra from the private checkout or supply local assets.", code="hub_unavailable") from exc
+        raise ResourceError("Install bimo-ink[hub] or supply local assets.", code="hub_unavailable") from exc
     return snapshot_download, LocalEntryNotFoundError
 
 
@@ -104,7 +104,7 @@ def download(repo_id=None, *, revision=None, cache_dir=None, local_files_only=Fa
         # Raw transport errors may include temporary signed URLs. Do not echo them.
         status = getattr(getattr(exc, "response", None), "status_code", None)
         if status in (401, 403, 404) or type(exc).__name__ == "LocalTokenNotFoundError":
-            raise ResourceError("Check the private repository ID, revision and hf auth login.",
+            raise ResourceError("Check the model repository ID, revision and access permissions.",
                                 code="hub_access") from None
         raise ResourceError("Hub download failed. Check access and connectivity, then retry.",
                             code="download_failed") from None

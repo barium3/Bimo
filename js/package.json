@@ -1,7 +1,10 @@
 {
   "name": "@barium3/bimo",
   "version": "0.1.0",
-  "private": true,
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
+  "repository": { "type": "git", "url": "git+https://github.com/barium3/Bimo.git", "directory": "js" },
+  "homepage": "https://github.com/barium3/Bimo/tree/main/js",
+  "bugs": "https://github.com/barium3/Bimo/issues",
   "license": "MIT",
   "description": "Bimo browser handwriting SDK with typed ES modules and WebAssembly SIMD inference",
   "type": "module",

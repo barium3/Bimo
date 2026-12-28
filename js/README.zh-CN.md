@@ -8,6 +8,15 @@ Bimo.js 自研代码采用 [MIT 许可证](LICENSE)。
 
 [Python SDK](https://github.com/barium3/Bimo/blob/main/README.zh-CN.md) · [模型文件](https://huggingface.co/Barium3/Bimo)
 
+## 安装
+
+使用 Node.js 20 或更高版本，在项目目录执行以下命令，再按[部署指南](https://github.com/barium3/Bimo/blob/main/README.zh-CN.md#部署)把七个模型文件放进 `public/assets/`。以 `public/` 为站点根目录，通过 HTTPS 或 localhost 访问。
+
+```sh
+npm install @barium3/bimo
+./node_modules/.bin/bimo-copy public/bimo
+```
+
 ## 从源码测试与打包
 
 进入仓库的 `js/` 目录。按[浏览器部署指南](https://github.com/barium3/Bimo/blob/main/README.zh-CN.md#部署)下载七个模型文件。如果已用 Python 缓存模型，可运行 `python -m bimo --offline download` 查看快照目录。
@@ -20,7 +29,7 @@ node --test tests/api.test.mjs
 
 ## 从本地包安装
 
-需要 Node.js 20 或更高版本和一个已经备好的 Bimo 资源目录。只在本机安装。以下命令中的路径按本地文件位置调整。
+需要 Node.js 20 或更高版本和一个已经备好的 Bimo 资源目录。以下命令中的路径按本地文件位置调整。
 
 ```sh
 npm install --offline --ignore-scripts ./barium3-bimo-0.1.0.tgz
