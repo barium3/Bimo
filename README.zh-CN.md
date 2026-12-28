@@ -40,7 +40,7 @@ Bimo 写一个字，先规划整字，再决定笔尖下一步往哪里走。书
 
 ### 半字续写
 
-[p5.js 示例代码](docs/p5.md#completion)
+[在线演示](https://editor.p5js.org/barium1022/full/CO3nbthYz) · [p5.js 示例代码](https://editor.p5js.org/barium1022/sketches/CO3nbthYz)
 
 用四种不同的写法起笔，看看 Bimo 如何续完同一个「好」字。白色是模拟输入，粉色是模型续写的笔迹。
 
@@ -50,7 +50,7 @@ Bimo 写一个字，先规划整字，再决定笔尖下一步往哪里走。书
 
 ### 连续书写
 
-[p5.js 示例代码](docs/p5.md#continuous-writing)
+[在线演示](https://editor.p5js.org/barium1022/full/ItHQX9_sW) · [p5.js 示例代码](https://editor.p5js.org/barium1022/sketches/ItHQX9_sW)
 
 拖动白框右边缘调整行宽。松手后，文字自动换行，Bimo 从同一个位置起笔，逐行重写整段文字。
 
