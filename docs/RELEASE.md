@@ -49,4 +49,4 @@ The browser output matched the preceding implementation byte for byte in 406 mai
 
 The default output for 3,876 native Han labels was screened against 3,000,178 same-label pairs across training, validation and both reference pools. No pair matched point count and all stroke starts with every coordinate within 1/128 after origin alignment and scaling. Other styles, transformed copies, passage overlap and writer association require further review. This screen cannot establish consent, anonymity or legibility.
 
-Both package manifests block registry uploads. Before publishing packages, verify the PyPI name `bimo-ink` and npm scope `@barium3`. After publication, test both installation commands in clean environments and update the GitHub and Hugging Face guides. For upgrades from older builds, use a fresh environment to avoid overlapping files in the `bimo` import package.
+Install the Python distribution from [PyPI](https://pypi.org/project/bimo-ink/) and the browser SDK from [npm](https://www.npmjs.com/package/@barium3/bimo). For upgrades from older builds, use a fresh environment to avoid overlapping files in the `bimo` import package.

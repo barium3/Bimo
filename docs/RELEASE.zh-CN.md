@@ -35,7 +35,7 @@ node tests/cache.mjs && node tests/recovery.mjs
 
 ## 仍需完成
 
-1. 发布前核对贡献署名和第三方声明。两个包目前均保留防误发布设置。发包前复核 PyPI 包名 `bimo-ink` 和 npm 作用域 `@barium3` 的权限。发包后在新环境验证安装命令，再同步更新 GitHub 和 Hugging Face 的部署说明。
+1. 发布前核对贡献署名和第三方声明。在新环境复验 [PyPI](https://pypi.org/project/bimo-ink/) 和 [npm](https://www.npmjs.com/package/@barium3/bimo) 的安装命令，并保持两份部署指南同步。
 2. 按[清单](../THIRD_PARTY.zh-CN.md)逐项核对 CASIA 衍生物、默认风格、拆字和笔顺、浏览器下载、预建索引和第三方声明。保留未获准项的访问限制。
 3. 完成独立人工盲评、书写者关联风险复核和拟支持平台实测。当前没有 Linux、Windows、GPU、iOS 或 Android 真机验收结论。
 4. 定义可分发的具体范围，再按获准版本核查历史、包清单、摘要和全新环境安装。此仓库没有自动公开任务，版本号不代表发布许可。

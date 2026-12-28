@@ -53,7 +53,7 @@ other = Bimo.from_pretrained("Barium3/Bimo", revision="v0.1.0",
                              cache_dir="./model-cache", local_files_only=True)
 ```
 
-- 安装 `.[inference]` 提供推理和下载功能。只准备缓存可安装 `.[hub]`。首次下载从 [Hugging Face](https://huggingface.co/Barium3/Bimo) 获取客户端指定版本的模型文件。
+- 从 PyPI 安装 `bimo-ink[inference]` 提供推理和下载功能。只准备缓存可安装 `bimo-ink[hub]`。首次下载从 [Hugging Face](https://huggingface.co/Barium3/Bimo) 获取客户端指定版本的模型文件。
 - `Bimo.load()` 在无显式目录且未设置 BIMO_HOME 时自动查缓存。`Bimo.from_pretrained(repo_id=None, *, revision=None, cache_dir=None, local_files_only=False, force_download=False, token=None, style="default", threads=None)` 总是走缓存与 Hub 路径，忽略 BIMO_HOME。预下载函数 `bimo.hub.download` 返回校验通过的 Resources。
 - 官方模型为 `Barium3/Bimo`，SDK 别名 `v0.1.0` 映射到固定提交 `542d77e85394d3f308589e56c58b58c09b2003be`。可用 BIMO_REPO_ID 指定同一快照的镜像。支持 SDK 别名 `v0.1.0` 或完整提交哈希，不追随 main。程序只请求 14 个推理文件，包括 5 份清单及 bimo.json。所有资源都缓存后，未编码字和部件组合也能离线使用。
 - SDK 内置 bimo.json 的 SHA-256。校验链覆盖模型族、版本、每份资源清单、跨包依赖和文件内容。检测到不一致会停止加载。原始本地分包目录可以不带 bimo.json，仍按本地包的依赖和校验规则处理。

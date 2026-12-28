@@ -60,21 +60,16 @@ Drag the right edge of the frame to adjust the line width. On release, the text 
 
 ## Deployment
 
-Clone the source, then choose Python or JavaScript. Both use the same [model files on Hugging Face](https://huggingface.co/Barium3/Bimo). The commands below are for macOS and Linux.
-
-```sh
-git clone https://github.com/barium3/Bimo.git
-cd Bimo
-```
+Choose Python or JavaScript. Both use the same [model files on Hugging Face](https://huggingface.co/Barium3/Bimo). The commands below are for macOS and Linux.
 
 ### Python on your machine
 
-Use Python 3.11+ to create a virtual environment and install `bimo-ink` from source. The download command caches the model revision pinned by the client and prints the local directory.
+Use Python 3.11+ to create a virtual environment and install `bimo-ink` from [PyPI](https://pypi.org/project/bimo-ink/). The download command caches the model revision pinned by the client and prints the local directory.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install '.[inference]'
+python -m pip install 'bimo-ink[inference]'
 python -m bimo download
 python -m bimo --offline verify
 ```
@@ -83,28 +78,54 @@ The last command verifies the cached files and their versions offline. You can t
 
 ### JavaScript in the browser
 
-Use Node.js 20+ and the Hugging Face CLI to prepare the static files on the deployment machine. Inference runs in the browser using Web Workers and WebAssembly. No Python server is required.
-
-<details>
-<summary>Stage the SDK and seven model files in a new <code>../bimo-site</code> directory</summary>
+Use Node.js 20+ to install Bimo.js from [npm](https://www.npmjs.com/package/@barium3/bimo) in your project directory. Inference runs in the browser with Web Workers and WebAssembly. No Python server is required.
 
 ```sh
-node js/bin/bimo-copy.mjs ../bimo-site/bimo
+npm install @barium3/bimo
+./node_modules/.bin/bimo-copy public/bimo
+```
+
+<details>
+<summary>Download the seven model files to <code>public/assets/</code> with the Hugging Face CLI</summary>
+
+```sh
 rev=542d77e85394d3f308589e56c58b58c09b2003be
 for file in base/base.safetensors base/vocabulary.json style/default.json \
             structure/planner.safetensors symbols/ids.json symbols/strokes.json extended/ids.json
 do
   src=$(hf download Barium3/Bimo "$file" --revision "$rev" --quiet) || break
-  mkdir -p "../bimo-site/assets/$(dirname "$file")"
-  cp "$src" "../bimo-site/assets/$file"
+  mkdir -p "public/assets/$(dirname "$file")"
+  cp "$src" "public/assets/$file"
 done
 ```
 
 </details>
 
-Serve `bimo-site` as the site root over HTTPS or on localhost. The page loads the SDK from `/bimo/` and model files from `/assets/` on the same origin.
+Serve `public/` as the site root over HTTPS or on localhost. The page loads the SDK from `/bimo/` and model files from `/assets/` on the same origin.
 
 On first load, the SDK verifies the files and tries to cache them in the browser. Run the [browser example](js/README.md#use-the-sdk) and check that it produces an SVG.
+
+<details>
+<summary>Install from source (optional)</summary>
+
+```sh
+git clone https://github.com/barium3/Bimo.git
+cd Bimo
+```
+
+Python
+
+```sh
+python -m pip install '.[inference]'
+```
+
+JavaScript
+
+```sh
+node js/bin/bimo-copy.mjs public/bimo
+```
+
+</details>
 
 ## Limitations and resources
 

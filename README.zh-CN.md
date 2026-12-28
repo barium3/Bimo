@@ -60,21 +60,16 @@ Bimo 写一个字，先规划整字，再决定笔尖下一步往哪里走。书
 
 ## 部署
 
-先克隆源码，再选择 Python 或 JavaScript 部署。两种方式使用同一套 [Hugging Face 模型文件](https://huggingface.co/Barium3/Bimo)。以下命令适用于 macOS 和 Linux。
-
-```sh
-git clone https://github.com/barium3/Bimo.git
-cd Bimo
-```
+Python 和 JavaScript 共用同一套 [Hugging Face 模型文件](https://huggingface.co/Barium3/Bimo)。选择一种部署方式即可。以下命令适用于 macOS 和 Linux。
 
 ### Python 本地部署
 
-使用 Python 3.11 或更高版本创建虚拟环境，从源码安装 `bimo-ink`。下载命令会把与当前客户端匹配的模型存入本机缓存，并输出目录路径。
+使用 Python 3.11 或更高版本创建虚拟环境，从 [PyPI](https://pypi.org/project/bimo-ink/) 安装 `bimo-ink`。下载命令会把与当前客户端匹配的模型存入本机缓存，并输出目录路径。
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install '.[inference]'
+python -m pip install 'bimo-ink[inference]'
 python -m bimo download
 python -m bimo --offline verify
 ```
@@ -83,28 +78,54 @@ python -m bimo --offline verify
 
 ### JavaScript 浏览器部署
 
-用 Node.js 20+ 和 Hugging Face CLI 在部署机上准备静态文件。浏览器通过 Web Worker 和 WebAssembly 执行推理，无需另起 Python 服务。
-
-<details>
-<summary>将 SDK 和七个模型文件放入新目录 <code>../bimo-site</code></summary>
+使用 Node.js 20 或更高版本，在项目目录从 [npm](https://www.npmjs.com/package/@barium3/bimo) 安装 Bimo.js。浏览器通过 Web Worker 和 WebAssembly 执行推理，无需 Python 服务。
 
 ```sh
-node js/bin/bimo-copy.mjs ../bimo-site/bimo
+npm install @barium3/bimo
+./node_modules/.bin/bimo-copy public/bimo
+```
+
+<details>
+<summary>用 Hugging Face CLI 将七个模型文件下载到 <code>public/assets/</code></summary>
+
+```sh
 rev=542d77e85394d3f308589e56c58b58c09b2003be
 for file in base/base.safetensors base/vocabulary.json style/default.json \
             structure/planner.safetensors symbols/ids.json symbols/strokes.json extended/ids.json
 do
   src=$(hf download Barium3/Bimo "$file" --revision "$rev" --quiet) || break
-  mkdir -p "../bimo-site/assets/$(dirname "$file")"
-  cp "$src" "../bimo-site/assets/$file"
+  mkdir -p "public/assets/$(dirname "$file")"
+  cp "$src" "public/assets/$file"
 done
 ```
 
 </details>
 
-将 `bimo-site` 作为静态站点根目录，通过 HTTPS 或 localhost 提供服务。网页从同一来源的 `/bimo/` 加载 SDK，从 `/assets/` 读取模型。
+将 `public/` 作为静态站点根目录，通过 HTTPS 或 localhost 提供服务。网页从同一来源的 `/bimo/` 加载 SDK，从 `/assets/` 读取模型。
 
 首次加载时，SDK 会校验资源并尝试写入浏览器缓存。打开[浏览器示例](js/README.zh-CN.md#在自己的页面中调用)，确认能生成 SVG，即可验证整条推理流程。
+
+<details>
+<summary>从源码安装（可选）</summary>
+
+```sh
+git clone https://github.com/barium3/Bimo.git
+cd Bimo
+```
+
+Python
+
+```sh
+python -m pip install '.[inference]'
+```
+
+JavaScript
+
+```sh
+node js/bin/bimo-copy.mjs public/bimo
+```
+
+</details>
 
 ## 能力边界与资源
 
