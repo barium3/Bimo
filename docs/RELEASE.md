@@ -2,7 +2,7 @@
 
 [简体中文](RELEASE.zh-CN.md) · [Rights register](../THIRD_PARTY.md)
 
-The local Hub client supports authenticated download of one frozen model revision. There is no publishing or automatic upload job. Use HF_HUB_OFFLINE=1 with a verified cache or set BIMO_HOME to the local assets for disconnected runs. Do not distribute the checkout or any pack until its respective reviews are complete.
+The [MIT License](../LICENSE) covers the original software. Both repositories remain private. The Hub client supports authenticated download of one frozen model revision. There is no publishing or automatic upload job. Use HF_HUB_OFFLINE=1 with a verified cache or set BIMO_HOME to the local assets for disconnected runs.
 
 ## Environment
 
@@ -30,12 +30,13 @@ The first suite can run without any inference dependencies. The integration suit
 
 ## Before distribution
 
-- [ ] Approve original code rights and the final software license. Replace the provisional license file and update project metadata.
+- [x] Include the MIT text in the Python and JavaScript packages and set both license identifiers to MIT.
+- [ ] Verify contributor attribution and retain all required upstream notices in the final artifacts.
 - [ ] Resolve the rights of each data source, export, style coordinate, sample and model derivative. Keep uncleared items internal. Attach actual notices where required.
 - [ ] Complete memorization, writer-association and human readability review. Record failures and dataset limitations.
 - [ ] Check target operating systems and package naming. Verify a blank-environment installation against the final public artifacts.
 - [ ] Build from a clean tagged revision, check repository history and package contents, then record external archive hashes. Do not ship browser test outputs, private caches, research ZIPs or server operations files.
-- [ ] Decide whether to offer inference-only source, specified research access or a broader release. Full training reproducibility needs separate validation with authorized source data.
+- [ ] Check the intended distribution scope. Full training reproducibility requires separate validation with authorized source data.
 
 ## Integration checks
 

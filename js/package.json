@@ -2,7 +2,7 @@
   "name": "@barium3/bimo",
   "version": "0.1.0",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "description": "Bimo browser handwriting SDK with typed ES modules, SIMD inference and p5.js examples",
   "type": "module",
   "engines": { "node": ">=20" },
@@ -15,7 +15,7 @@
     "./package.json": "./package.json"
   },
   "bin": { "bimo-serve": "./bin/bimo-serve.mjs", "bimo-copy": "./bin/bimo-copy.mjs", "bimo-index": "./bin/bimo-index.mjs" },
-  "files": ["src/*.mjs", "src/*.d.mts", "src/*.wasm", "bin/", "kernel/", "examples/minimal/", "examples/studio/", "LICENSE.md", "THIRD_PARTY.md", "README.md", "README.zh-CN.md"],
+  "files": ["src/*.mjs", "src/*.d.mts", "src/*.wasm", "bin/", "kernel/", "examples/minimal/", "examples/studio/", "LICENSE", "THIRD_PARTY.md", "README.md", "README.zh-CN.md"],
   "scripts": {
     "start": "node bin/bimo-serve.mjs",
     "test": "node --test tests/api.test.mjs",

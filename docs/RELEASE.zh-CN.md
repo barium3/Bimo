@@ -2,7 +2,7 @@
 
 [English](RELEASE.md) · [授权清单](../THIRD_PARTY.zh-CN.md) · [模型卡](../MODEL_CARD.zh-CN.md)
 
-**允许内部复验，公开发布暂缓。** 本次仅整合推理软件、示例和文档。没有新训练。GitHub 存代码，Hugging Face 单独存放私有权重和符号资料。两个客户端从同一套冻结资源读取数据。源码树和安装包不含权重、默认向量、真人样本、预建索引和生成记录。
+**两个仓库均为私有。** 自研代码采用 [MIT 许可证](../LICENSE)，Python 和 JS 包均附带同一份英文原文。没有新训练。GitHub 存代码，Hugging Face 单独存放私有权重和符号资料。两个客户端从同一套冻结资源读取数据。源码树和安装包不含权重、默认向量、真人样本、预建索引和生成记录。
 
 ## 已执行的检查
 
@@ -36,7 +36,7 @@ node tests/cache.mjs && node tests/recovery.mjs && node tests/ui.mjs
 
 ## 仍需完成
 
-1. 确认自研代码权属、贡献授权和正式许可证。更新 Python 私有分类与 JS 私有标记前单独审批。[PyPI 同名项目](https://pypi.org/project/bimo/)属于其他软件，公开分发名和 npm 作用域需确认。
+1. 发布前核对贡献署名和第三方声明。当前保留 Python 防上传标记与 JS 的 private 设置。[PyPI 同名项目](https://pypi.org/project/bimo/)属于其他软件，公开分发名和 npm 作用域需确认。
 2. 按[清单](../THIRD_PARTY.zh-CN.md)逐项核对 CASIA 衍生物、默认风格、拆字和笔顺、浏览器下载、预建索引、示例和第三方声明。保留未获准项的访问限制。
 3. 完成独立人工盲评、书写者关联风险复核和拟支持平台实测。当前没有 Linux、Windows、GPU、iOS 或 Android 真机验收结论。
 4. 定义可分发的具体范围，再按获准版本核查历史、包清单、摘要和全新环境安装。此仓库没有自动公开任务，版本号不代表发布许可。

@@ -1,6 +1,8 @@
-# Third-party provenance and review
+# Third-party notices and data sources
 
-This inventory accompanies the source candidate. It does not grant redistribution rights. The Python archive and wheel omit model files, datasets, style coordinates and numerical libraries. The browser package includes compiled kernels and a separate demo library.
+[简体中文](THIRD_PARTY.zh-CN.md) · [MIT License](LICENSE) · [Browser notices](https://github.com/barium3/Bimo/blob/main/js/THIRD_PARTY.md)
+
+The MIT License covers Bimo’s original software and documentation. Third-party files retain their own notices. The Python archive and wheel omit model files, datasets, style coordinates and numerical libraries. The browser package includes compiled kernels and a separate demo library.
 
 | Resource | Upstream and use | Before any distribution |
 |---|---|---|
@@ -18,8 +20,6 @@ The inference extra uses [PyTorch](https://github.com/pytorch/pytorch), [NumPy](
 
 ## Verified inputs
 
-[简体中文](THIRD_PARTY.zh-CN.md) · [Browser notices](https://github.com/barium3/Bimo/blob/main/js/THIRD_PARTY.md)
-
 Reconstruction matched all 8,097 core and 90,405 extended decompositions, plus 8,105 stroke codes from the local extraction. These counts measure selected sources and may overlap in upstream authorship. Public availability of a source does not by itself resolve distribution of a derived pack.
 
 | Input | SHA-256 of input bytes |
@@ -31,4 +31,4 @@ Reconstruction matched all 8,097 core and 90,405 extended decompositions, plus 8
 
 The CJKVI and Yi Bai input bytes matched upstream. CJKVI points to the [CHISE terms](https://gitlab.chise.org/CHISE/ids/-/blob/0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc/README.md#license), which describe GPL version 2 or later. Resolve applicability to the exact data revision and the transformed tables, credits, changes, license text and corresponding source before distribution. Review the derived projection independently. The BabelStone file header permits personal and commercial use without attribution. Retain the header and provenance. The [included Yi Bai notice](notices/Yi-Bai.txt) matches upstream. Carry it with relevant resource distributions, including standalone exports.
 
-The CASIA academic terms cover sample use, research-group scope, acknowledgment and commercial arrangements. The review found no explicit clearance for public weights, downstream derivatives, browser downloads or the single-writer-derived coordinate. Check the acquisition agreement, consent and any supplemental permission before release. Keep access private during review. The Hub extra installs [huggingface_hub](https://github.com/huggingface/huggingface_hub) separately. Browser demos contain a separately licensed p5.js distribution.
+The CASIA academic terms cover sample use, research-group scope, acknowledgment and commercial arrangements. Review the acquisition agreement, consent and any supplemental permission before distribution. The Hub extra installs [huggingface_hub](https://github.com/huggingface/huggingface_hub) separately. Browser demos contain a separately licensed p5.js distribution.

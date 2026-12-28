@@ -2,7 +2,11 @@
 
 [English](README.md) · [接口类型](src/bimo.d.mts)
 
-本地候选版 `@barium3/bimo@0.1.0`。浏览器通过 ES Modules、Web Worker 和 WebAssembly SIMD 执行书写。单独使用 SDK 不依赖 p5.js、Python 或推理服务。包内有类型声明、四个 WASM 文件、内核源代码和两个 p5.js 示例。模型资源单独保管，包内没有权重、密钥或生成笔迹。
+`@barium3/bimo@0.1.0` 提供浏览器端中文手写轨迹生成。浏览器通过 ES Modules、Web Worker 和 WebAssembly SIMD 执行书写。单独使用 SDK 不依赖 p5.js、Python 或推理服务。包内有类型声明、四个 WASM 文件、内核源代码和两个 p5.js 示例。模型资源单独保管，包内没有权重、密钥或生成笔迹。
+
+Bimo.js 自研代码采用 [MIT 许可证](LICENSE)。示例所用的 p5.js 见[第三方声明](THIRD_PARTY.md#第三方声明)。
+
+[Python SDK](https://github.com/barium3/Bimo/blob/main/README.zh-CN.md) · [模型文件](https://huggingface.co/Barium3/Bimo)
 
 ## 从源码运行
 
@@ -118,7 +122,6 @@ pen.close()
 - `pen.stats.indexBytes` 统计当前投影表或驻留的索引块以及风格中心，不包含浏览器、模型、元数据和构建峰值。`pageReads` 和 `pageHits` 在当前索引实例上累计。`indexSource` 描述最近一次请求。模型加载命中数见 `pen.info.cache.hits`，存储异常见 `pen.stats.cache.warnings`。
 - `Bimo.cacheInfo()` 读取当前版本文件清单和索引提交记录，真正使用时再校验数据。`clearCache` 不影响已载入内存的数据和应用静态资源，建议先关闭同源正在工作的实例。浏览器可能因配额、用户清理或隐私模式而移除缓存。缓存中的模型可被同源代码读取，请使用受控的独立来源。
 - SDK 不主动注册 Service Worker。自建页面要彻底断网重开，还需自行缓存 HTML、所有模块、Worker、WASM 和渲染依赖。示例服务根页面会注册自己的 Service Worker，缓存完整示例和极简页。其作用域仅在此独立端口。清除整个站点数据会同时移除离线页面。更换程序版本后重新启动服务，联网到本机并刷新页面以更新静态文件。
-- 本地候选包标为 private，尚未选择公开许可。资源与示例的授权范围见 [许可状态](LICENSE.md) 和 [第三方说明](THIRD_PARTY.md)。
 
 ## 首次构建和移动页面
 

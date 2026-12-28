@@ -1,12 +1,14 @@
 # 来源与授权核查
 
-[English](THIRD_PARTY.md) · [许可状态](LICENSE.zh-CN.md) · [发布检查](docs/RELEASE.zh-CN.md)
+[English](THIRD_PARTY.md) · [MIT 许可证](LICENSE) · [发布检查](docs/RELEASE.zh-CN.md)
+
+MIT 许可证适用于 Bimo 的自研软件与配套文档。第三方文件保留各自的许可和声明。
 
 本次按实际选入的条目统计。重建的 8,097 条基础拆分、90,405 条扩展拆分及 8,105 条笔顺与冻结资源逐项一致。上游来源可能重叠。核对文件和条款后仍须按取得资料时适用的协议确认权利。
 
 | 对象 | 已有证据 | 公开前需解决 |
 |---|---|---|
-| 基础模型与共享规划器 | [CASIA-OLHWDB 使用条件](https://nlpr.ia.ac.cn/databases/handwriting/Application_form.html)涉及研究组范围、学术研究使用、样本权属、致谢和商业授权。历史训练含 1.0、1.1 单字目标，参考池另含 1.2，连续笔迹来自 2.0 至 2.2 | 尚未找到明确覆盖两份权重、预建索引、生成样例、浏览器端下载和下游用途的书面许可。核对原协议和附加条款，必要时向权利人确认。保持私有 |
+| 基础模型与共享规划器 | [CASIA-OLHWDB 使用条件](https://nlpr.ia.ac.cn/databases/handwriting/Application_form.html)涉及研究组范围、学术研究使用、样本权属、致谢和商业授权。历史训练含 1.0、1.1 单字目标，参考池另含 1.2，连续笔迹来自 2.0 至 2.2 | 核对原协议及附加条款对两份权重、预建索引、样例、浏览器下载和下游用途的适用范围 |
 | 默认风格 | 从生成笔迹再编码。上游使用一名研究书写者的范字 | 分别确认向量、样张和导出分享的用途。完成关联风险和同意范围评估。不得公开身份映射 |
 | [CJKVI ids.txt](https://github.com/cjkvi/cjkvi-ids/tree/86b4d16159f0079437870408f0ca186e529015db#licenses) | 基础 7,909，扩展 79,658。上游指向 [CHISE](https://gitlab.chise.org/CHISE/ids/-/blob/0b45762b5728783fc2bc58a1e3c57ba0a7c5fcfc/README.md#license)，项目说明为 GPL v2 或后续版本 | 核对原始输入适用版本、上游署名、修改记录、许可文本、对应源码和转换流程。分别判断提取表和派生索引的义务 |
 | [BabelStone IDS](https://babelstone.co.uk/CJK/IDS.TXT) | 基础 171，扩展 10,626。Andrew West 的 2025-06-27 文件头允许个人和商业使用，未要求署名 | 保留所用版本、原始声明和输入摘要，核对混合来源 |

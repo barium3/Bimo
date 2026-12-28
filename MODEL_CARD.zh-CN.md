@@ -2,7 +2,7 @@
 
 [English](MODEL_CARD.md) · [接口](docs/API.zh-CN.md) · [训练参考](docs/TRAINING.zh-CN.md) · [来源与授权](THIRD_PARTY.zh-CN.md)
 
-Bimo 生成中文书写轨迹，供本地研究、笔迹回放和部件探索。目前处于私有验收阶段。默认逐字独立解码，提供实验性的结构组字、连续书写和半字续写。
+Bimo 生成中文书写轨迹，供本地研究、笔迹回放和部件探索。[Python 和浏览器客户端](README.zh-CN.md)的自研代码采用 [MIT 许可证](LICENSE)。推理资源存放在 [Hugging Face](https://huggingface.co/Barium3/Bimo)。默认逐字独立解码，提供实验性的结构组字、连续书写和半字续写。
 
 ## 模型和资源
 

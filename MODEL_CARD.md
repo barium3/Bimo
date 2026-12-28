@@ -2,7 +2,7 @@
 
 [简体中文](MODEL_CARD.zh-CN.md)
 
-**Local research candidate.** Chinese handwriting trajectories with independent glyphs, experimental continuous layout and prefix completion. The release decision for code, weights, default coordinates, reference data and examples is recorded separately. See [licensing status](LICENSE.md).
+Bimo generates pen trajectories for Chinese handwriting. It supports independent glyphs, experimental component composition, continuous writing and partial completion. [Python and browser code](README.md) use the [MIT License](LICENSE). Inference resources are hosted on [Hugging Face](https://huggingface.co/Barium3/Bimo).
 
 ## Architecture and inputs
 

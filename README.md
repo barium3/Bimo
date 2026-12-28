@@ -1,36 +1,14 @@
 # Bimo
 
-[中文说明](README.zh-CN.md) · [Model card](MODEL_CARD.md) · [Python API](docs/API.md) · [Bimo.js](https://github.com/barium3/Bimo/tree/main/js) · [Research](docs/TRAINING.md) · [Release checklist](docs/RELEASE.md)
+[简体中文](README.zh-CN.md) · [Python API](docs/API.md) · [Bimo.js](https://github.com/barium3/Bimo/tree/main/js) · [Model weights](https://huggingface.co/Barium3/Bimo) · [Model card](MODEL_CARD.md) · [MIT](LICENSE)
 
-Bimo generates Chinese handwriting as ordered pen movements. It writes native characters, composes parts such as `⿰氵木` experimentally, and lets you explore a 128-dimensional style space. Output can be replayed, inspected and exported. Glyphs are independent by default. The SDK includes offline typesetting and reusable records alongside experimental continuous writing and partial handwriting completion.
+Bimo turns Chinese text into pen trajectories you can draw, replay and export. Write a phrase with `pen.write("山水")`, look up a character’s structure with `pen.write("沐⿰")`, or specify its parts with `pen.compose("⿰氵木")`. The Python and browser clients share a frozen model and a 128-dimensional style space.
 
-**Local client 0.1.0 targets the frozen Bimo model.** This repository contains code, tests and a synthetic example. Check [licensing status](LICENSE.md) and [third-party sources](THIRD_PARTY.md) before any distribution. The weights are private. Explicit local paths always take priority. Without a path or BIMO_HOME, model loading can download the pinned revision on a cache miss.
+**0.1.0 · Private preview.** The model knows 3,876 Han characters natively. Component composition, continuous writing and partial completion are experimental. See [measurements and limitations](MODEL_CARD.md) before evaluating output quality.
 
-**Private build 0.1.0** · Python 3.11+ and Bimo.js for modern browsers. Install in a new environment from this checkout. [The PyPI project named bimo](https://pypi.org/project/bimo/) is an unrelated terminal UI library. Avoid installing by name.
+## Install from source
 
-## Run the p5.js demos
-
-After the private download below, use Node.js 20+ from the repository root. The browser performs inference locally. The server shares the seven pinned files on loopback only. Keep Hub credentials out of the page.
-
-```sh
-node js/bin/bimo-serve.mjs --assets "$(python -m bimo --offline download)" --port 53553
-```
-
-Open the [studio](http://127.0.0.1:53553/) or [minimal sketch](http://127.0.0.1:53553/minimal/). See the [browser guide](https://github.com/barium3/Bimo/blob/main/js/README.md) for the typed API, offline cache, index preparation and mobile limits. The Python source distribution and browser package are built separately.
-
-## Try it without weights
-
-From this checkout with Python 3.11 or later, in a virtual environment with the build backend installed, run
-
-```sh
-python -m pip install --no-index --no-build-isolation .
-python -m bimo example --svg example.svg --replay
-python -m unittest discover -s tests -v
-```
-
-Open the SVG locally. The demonstration uses a few geometric strokes created in code. It exercises rendering without representing a model prediction. Structure parsing, vector validation and SVG output need only the Python standard library.
-
-## Private model and offline inference
+Use Python 3.11+ in a new virtual environment. Run the following commands from this checkout. [The PyPI name bimo](https://pypi.org/project/bimo/) belongs to an unrelated terminal UI library.
 
 The private [Barium3/Bimo](https://huggingface.co/Barium3/Bimo) repository requires access for the first download. Install the client from this checkout. Authentication uses the official Hugging Face CLI.
 
@@ -44,7 +22,29 @@ python -m bimo --offline write '山水' --svg ink.svg
 
 `Bimo.load()` uses a supplied directory, BIMO_HOME or the cached Bimo snapshot in that order. It can populate the cache automatically. To bypass BIMO_HOME and require a cached snapshot, use `Bimo.from_pretrained("Barium3/Bimo", local_files_only=True)`. Set `HF_HUB_OFFLINE=1` to disable Hub downloads. Inference always runs locally. Never commit tokens or model files.
 
-## Generate trajectories
+## Run the p5.js demos
+
+From the repository root, use Node.js 20+ and the cached snapshot from the preceding step. If you already have the model directory, pass it directly to `--assets`.
+
+```sh
+node js/bin/bimo-serve.mjs --assets "$(python -m bimo --offline download)" --port 53553
+```
+
+Open the [studio](http://127.0.0.1:53553/) or [minimal sketch](http://127.0.0.1:53553/minimal/). The server supplies local files over loopback. The browser performs inference on device. Keep Hub credentials out of the page. See the [browser guide](https://github.com/barium3/Bimo/blob/main/js/README.md) for the typed API, caching and mobile limits. The JS package is separate from the Python distribution.
+
+## Try it without weights
+
+For a standalone demo, use an environment with setuptools 77+ and wheel installed.
+
+```sh
+python -m pip install --no-index --no-build-isolation .
+python -m bimo example --svg example.svg --replay
+python -m unittest discover -s tests -v
+```
+
+Open the SVG locally. The demonstration uses a few geometric strokes created in code. It exercises rendering without representing a model prediction. Structure parsing, vector validation and SVG output need only the Python standard library.
+
+## Local model directories
 
 Inference requires PyTorch, NumPy and safetensors. See [the tested environment](docs/RELEASE.md). With dependencies available in a local wheel directory and separately cleared assets installed outside the repository, run
 
@@ -57,6 +57,8 @@ python -m bimo demo
 ```
 
 The preview binds to the loopback interface. It uses local assets and limits each request to 16 glyphs. Stop it with Ctrl+C. To specify assets per command, use `python -m bimo --assets /path/to/assets write 山`.
+
+## Write and export
 
 ```python
 from bimo import Bimo
@@ -116,3 +118,7 @@ Supply the entire target text. A prefix accepts one point array or ordered glyph
 | `extended` | Optional lookups for additional shorthand and nested components |
 
 The native vocabulary includes 3,876 Han characters. Coverage of a symbolic table does not guarantee readable handwriting. See the [model card](MODEL_CARD.md) for the measured limits. [Local examples](examples/write.py) and [verification instructions](docs/RELEASE.md) are included.
+
+## Documentation and license
+
+See [training notes](docs/TRAINING.md) and [verification](docs/RELEASE.md). Bimo’s original software and accompanying documentation use the [MIT License](LICENSE). Bundled third-party files retain their own [notices](THIRD_PARTY.md). The model weights, default style and symbolic tables are hosted separately on [Hugging Face](https://huggingface.co/Barium3/Bimo).

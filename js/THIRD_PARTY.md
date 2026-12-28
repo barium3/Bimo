@@ -1,13 +1,13 @@
-# Bundled files and separate resources
+# Bimo.js · Third-party notices
 
-The two demos share an unmodified local p5.js 1.11.3 distribution. Its banner credits the p5.js project. The license is included in [p5-license.txt](examples/studio/p5-license.txt). The SDK engine does not import p5.js.
+[简体中文](#第三方声明) · [MIT](LICENSE) · [Browser guide](README.md)
 
-The four Wasm modules are built from the accompanying C sources in `kernel/`. Rebuilding uses a local Apple Clang toolchain. Node.js, TypeScript, browsers and developer tools are not redistributed.
+The studio and minimal sketch share the unmodified [p5.js 1.11.3](https://www.npmjs.com/package/p5/v/1.11.3) distribution. The library and its [LGPL 2.1 text](examples/studio/p5-license.txt) match the upstream package byte for byte. Retain its notice and consult the [corresponding source](https://github.com/processing/p5.js/tree/v1.11.3) when distributing the demos. The SDK runs independently of p5.js.
 
-Bimo model parameters, the planner, the style coordinate, symbol and decomposition tables, and reference handwriting are separate private resources. This archive includes only their file identifiers, lengths and hashes. Review rights to each resource, the SDK and the examples before any distribution. See [LICENSE.md](LICENSE.md).
+The four Wasm files are built from Bimo's C sources in `kernel/`. Node.js, TypeScript, compilers and browsers are installed separately. The package contains the file names, lengths and hashes of the required [model resources](https://huggingface.co/Barium3/Bimo). The weights, style coordinate, symbolic tables and optional projection are stored separately.
 
-The optional default projection produced by bimo-index is derived from the Bimo resources. It is private and separately stored. No right to redistribute it is granted by this SDK.
+## 第三方声明
 
-The copy matches [p5 1.11.3](https://www.npmjs.com/package/p5/v/1.11.3) and its license file byte for byte. See the [corresponding upstream source](https://github.com/processing/p5.js/tree/v1.11.3) and [LGPL 2.1 text](examples/studio/p5-license.txt). Retain the library notice and settle corresponding source delivery before sharing the demos.
+书写实验室和极简示例共用未经修改的 [p5.js 1.11.3](https://www.npmjs.com/package/p5/v/1.11.3)。库文件及随附的 [LGPL 2.1 文本](examples/studio/p5-license.txt)均已与上游包逐字节核对。分发示例时请保留原声明并核对[对应源码](https://github.com/processing/p5.js/tree/v1.11.3)的提供方式。SDK 可独立于 p5.js 运行。
 
-两个示例共用一份未经修改的 p5.js 1.11.3，已核对源包、文件和随附的 LGPL 2.1 文本。分发前还需落实相应源码的提供方式。四个 Wasm 文件可以用随附的 C 代码构建。模型资源与预计算索引独立保管，本包不授予其分发权。
+四个 Wasm 文件由包内 `kernel/` 目录下的自研 C 源码编译。Node.js、TypeScript、编译器和浏览器均需另行安装。包内记录了[模型资源](https://huggingface.co/Barium3/Bimo)的文件名、长度和校验值。权重、风格向量、符号表和可选预建索引单独存放。
