@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bimo · 手写轨迹</title>
+<style>
+:root{--ink:#1b342e;--jade:#086450;--dim:#586c64;--paper:#fcfbf7;--rule:#ced9d0;--wash:#e1ede6}
+*{box-sizing:border-box}body{margin:0;background:#f1f2ea;color:var(--ink);font:16px/1.65 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif}
+main{width:min(1060px,93%);margin:32px auto}header,.line,.bottom,.pills{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;border-bottom:1px solid #a8b9af;padding-bottom:18px}
+h1,h2,p{margin:0}h1{font:600 28px "Songti SC",serif;letter-spacing:1px}h2{font:600 22px "Songti SC",serif}
+.tag{font:bold 18px/1.9 ui-monospace,monospace;background:var(--jade);color:var(--paper);letter-spacing:.06em;border-radius:5px;padding:0 10px}
+small,.note,.bottom{font-size:14px;color:var(--dim)}.panel{display:grid;grid-template-columns: 46% 54%;margin:24px 0 16px;background:var(--paper);border-radius:12px;overflow:hidden;border:1px solid var(--rule)}
+.left{padding:34px 32px 28px;display:flex;flex-direction:column;gap:22px}
+.right{background:#e5eae0;border-left:1px solid var(--rule);padding:24px 26px}
+.right .line{justify-content:space-between}
+button,input{font:inherit;color:inherit;border:1px solid var(--rule);background:white;border-radius:6px}
+button{cursor:pointer;padding:7px 14px;white-space:nowrap}
+button:hover{border-color:var(--jade);color:var(--jade)}button:disabled{opacity:.55;cursor:default}
+label{font-size:15px;display:block;color:var(--dim);margin-bottom:8px}
+input{font-size:26px;padding:9px 13px;min-width:0;flex:1;font-family:inherit;line-height:1.5}
+input:focus{outline:2px solid #a1c4b5;border-color:var(--jade)}
+#go{background:var(--jade);color:white;border-color:var(--jade);font-weight:600;height:59px;padding:0 22px}
+.pills{gap:8px;margin-top:10px}.pills button{border-radius:5px;padding:4px 11px;font-size:16px;background:#f4f7f1}
+.box{border-top:1px solid var(--rule);padding-top:17px}
+#meta{display:grid;grid-template-columns:auto 1fr;gap:10px 15px;margin:14px 0 0}
+dt{color:var(--dim);font-size:14px}dd{margin:0;text-align:right;overflow-wrap:anywhere}
+#status{font-size:14px;min-height:22px;color:var(--jade)}
+#status.bad{color:#a14627}#status:empty{display:none}
+#grid{width:min(100%,420px);aspect-ratio:1;position:relative;background:var(--paper);margin:16px auto;border:1px solid #c4d3c7;border-radius:4px;box-shadow:0 5px 15px #343d3010}
+#grid svg{display:block;width:100%;height:100%}
+#grid.off #guides{display:none}
+#paper{stroke:#132c26;stroke-width:15;stroke-linejoin:round;stroke-linecap:round;fill:none}
+#title{max-width:68%;word-break:break-all}
+.link{border:none;outline-offset:1px;background:none;padding:2px 4px;font-size:14px;color:var(--jade)}
+#tabs{display:flex;gap:6px;overflow:auto;margin:8px 0}
+#tabs button{padding:4px 12px}
+#tabs .chosen{color:white;background:var(--jade)}
+.bottom{justify-content:space-between;gap:12px}
+#pro{accent-color:var(--jade);min-width:70px;width:100px;flex:1;cursor:pointer;padding:0}
+#notice{font-size:14px;margin-top:auto;color:var(--dim)}
+#form .mapping{display:flex;align-items:center;gap:6px;margin:7px 0 0;font-size:13px}
+#mapping,#continuous{margin:0;flex:none;accent-color:var(--jade)}
+#grid.page #guides{display:none}
+.resume{margin-top:10px;border-top:1px solid var(--rule);padding-top:9px}
+#pro{min-width:58px}
+#tabs button{flex-shrink:0}
+#caption{font-variant-numeric:tabular-nums}
+@media(max-width:805px){main{margin:16px auto}.panel{grid-template-columns:1fr;margin-top:14px}.left{padding:18px;gap:14px}.right{border:none;padding:18px}header{padding-bottom:14px}h1{font-size:24px}.pills button{padding:3px 8px}#go{padding:0 14px}#meta{gap:5px}.bottom{margin-bottom:20px}.note{font-size:13px}}
+.stylebar,.space-head,.tools,.tune,.axis-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stylebar,.space-head{justify-content:space-between}
+.stylebar{font-size:15px;color:var(--jade);gap:12px}
+#kind{display:inline-flex;align-items:center;gap:7px}
+#kind:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#198267}
+#reset{border-left:1px solid var(--rule);padding-left:12px;border-radius:0}
+.space{border:1px solid var(--rule);padding:16px 18px;background:#f3f6ef;border-radius:8px}
+.space b{font-weight:600}
+.space small,.space label,.space button{font-size:14px;margin:0}
+.space input[type=number]{font:15px/1.6 ui-monospace,monospace;padding:4px 7px;width:86px;flex:1;min-width:65px}
+.space button{padding:4px 9px}
+.space button.link{padding:0}
+.space label{display:flex;align-items:center;gap:9px}
+.tune{margin:12px 0;flex-wrap:nowrap}
+.tune label{flex:1}
+.shift{flex:1;min-width:140px;gap:5px}
+#amount{width:100%;padding:0;margin:0;accent-color:var(--jade);cursor:pointer}
+#val{font:15px ui-monospace,monospace;color:var(--jade);min-width:48px;text-align:right}
+#histogram{width:100%;height:62px;display:block;cursor:crosshair;background:linear-gradient(transparent 49%,#b6cbbc 49%,#b6cbbc 51%,transparent 51%);margin:12px 0 8px}
+.box summary{cursor:pointer;color:var(--jade)}
+#dim{max-width:65px}#coord{font-size:13px}
+.axis-row label{gap:5px}.axis-row label:nth-child(2){flex:1;min-width:118px}
+.axis-row button{color:var(--jade)}
+.tools{justify-content:space-between;gap:7px;margin-top:11px}
+.space summary{color:var(--jade);font-size:14px;cursor:pointer}
+.space details{padding-top:9px;border-top:1px solid var(--rule)}
+#hint{margin:6px 0 9px;color:var(--dim);font-size:13px}
+#pick{display:none}
+#anchor:disabled{cursor:default}
+#meta{gap:6px 12px}
+.left{padding:24px;gap:16px}.right{display:flex;flex-direction:column;justify-content:center;min-width:0}
+#grid{flex-shrink:0}
+#status:not(:empty){margin-top:6px}
+@media(max-width:805px){.left,.right{padding:16px}.panel{display:flex;flex-direction:column}.space{padding:12px}.space button{font-size:13px}.tools{gap:8px}.right{position:static}.tune{gap:6px}.left{gap:14px}.tune label{gap:5px}.stylebar{gap:7px}#reset{padding-left:8px}}
+@media(max-width:420px){.tune{flex-wrap:wrap}.tune label{min-width:90px}.shift{min-width:95px}.tune button{padding:3px 5px}.space input[type=number]{padding:3px 5px;min-width:42px}.axis-row{gap:6px}.stylebar{width:100%}#hint{font-size:12px}}
+@media(max-width:805px){
+ .left{display:contents}.panel{gap:12px;padding:14px}.right{order:-1;padding:12px;border-radius:8px}
+ #form{order:-2}#grid{width:min(100%,30vh,320px);margin:10px auto}
+ #tabs:empty{margin:0}.stylebar{width:auto}#kind{font-size:14px}#reset{font-size:13px}
+ #text{padding:6px 9px;font-size:22px}#go{height:47px}.space{padding:11px 12px}
+ .tune{margin:8px 0}.tools{margin-top:7px}.right .line{gap:8px}
+}
+
+textarea{flex:1;min-width:0;resize:vertical;min-height:50px;font:inherit;font-size:24px;color:var(--ink);padding:8px 12px;border:1px solid var(--rule);border-radius:6px}
+#typeset{padding-top:12px}
+#typeset summary{font-size:15px}
+#typeset .options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#typeset label{font-size:13px;margin:0}
+#typeset input[type=number]{display:block;width:100%;padding:4px 8px;font-size:15px}
+#typeset input[type=radio],#typeset input[type=checkbox]{flex:none;accent-color:var(--jade);margin:0 4px 0 0}
+#typeset .line{margin:10px 0;gap:12px}
+#typeset .line label{display:flex;align-items:center}
+#typeset button{font-size:14px;padding:5px 11px}
+#arrange{background:var(--jade);color:white;border-color:var(--jade)}
+#layoutHint{font-size:13px;color:var(--dim)}
+#grid.canvas{background:#d4dfd4}
+#grid:not(.canvas) #sheet{display:none}
+#grid svg{display:block}
+</style>
+<main>
+<header><div class="line"><span class="tag">Bimo</span><h1>手写轨迹</h1></div><div class="stylebar"><span id="kind">默认笔迹</span><button class="link" id="reset">恢复默认</button></div></header>
+<section class="panel">
+<div class="left">
+<form id="form"><label for="text">输入汉字或部件组合</label><div class="line"><textarea id="text" rows="1" maxlength="384" autocomplete="off" spellcheck="false" aria-label="汉字或部件组合">清风徐来</textarea><button id="go" type="submit">写出来</button></div>
+<div class="line"><label class="mapping"><input id="continuous" type="checkbox">连续书写</label>
+<label class="mapping"><input id="mapping" type="checkbox">常用全角标点转半角</label></div>
+<div role="alert" id="status"></div></form>
+<details id="typeset" class="box">
+<summary>整幅排版 · 边界与间距</summary>
+<div class="line">
+<label><input type="radio" name="dir" value="horizontal" checked>横排</label>
+<label><input type="radio" name="dir" value="vertical">竖排向左</label>
+<label><input type="radio" name="dir" value="vertical-lr">竖排向右</label></div>
+<div class="options">
+<label>画布宽<input type="number" min="1" value="600" id="canvasW"></label>
+<label>画布高<input type="number" min="1" value="420" id="canvasH"></label>
+<label>留白<input type="number" min="0" value="24" id="margin"></label>
+<label>字号<input type="number" min="1" value="100" id="em"></label>
+<label>字距<input type="number" min="0" value="8" id="letters"></label>
+<label>行距 / 列距<input type="number" min="0" value="20" id="lines"></label>
+</div>
+<div class="line"><label><input id="wrap" type="checkbox" checked>自动换行</label>
+<label><input id="center" type="checkbox" checked>居中</label>
+<button id="arrange">应用排版</button><button id="natural" class="link">还原</button></div>
+<div id="layoutHint">基于现有轨迹重排。启用后可在文字中使用空格和换行。</div>
+</details>
+<section class="space" aria-label="风格向量">
+<div class="space-head"><b>探索风格</b><small id="origin">从默认笔迹出发</small></div>
+<div class="tune"><label>方向<input id="seed" type="number" min="0" max="4294967295" step="1" value="17"></label><button id="shuffle">随机换方向</button></div>
+<div class="tune"><label class="shift">距离<input id="amount" type="range" min="-1" max="1" step="0.01" value="0"><output id="val" for="amount">0.00</output></label><button id="anchor">从当前继续</button></div>
+<p id="hint">松开滑块即可试写。正负值沿同一条线向两端移动。</p>
+<details id="edit"><summary>逐维调整 · 128 维</summary>
+<svg id="histogram" viewBox="0 0 512 72" preserveAspectRatio="none" aria-label="当前向量的 128 个坐标，点选可编辑"></svg>
+<div class="axis-row"><label>维度<input id="dim" type="number" value="1" min="1" max="128" step="1"></label><label>值<input id="coord" type="number" step="any"></label><button id="apply">应用</button></div>
+<small>点选上方任一列或输入维度。应用后从新向量出发。</small></details>
+<div class="tools"><button class="link" id="load">导入向量 JSON</button><input type="file" id="pick" accept=".json,application/json"><button class="link" id="download">导出当前向量</button></div>
+</section>
+<section id="structural"><b>试试不同结构</b>
+<div class="pills"><button>沐⿰</button><button>⿰氵木</button><button>⿰氵青</button><button>⿱木林</button><button>山[⿰氵木]水</button></div></section>
+<details class="box"><summary>本次输入与结构信息</summary>
+<dl id="meta"></dl></details>
+<p id="notice">「沐⿰」按字查拆分并核对布局。「⿰氵木」直接组合部件，省去目标字名。可用空格分隔多个结构式，也可输入「山[⿰氵木]水」。</p>
+</div>
+<div class="right">
+<div class="line"><b id="title">笔迹预览</b><button id="guide" class="link">隐藏米字格</button></div>
+<div id="grid"><svg viewBox="0 0 1000 1000" role="img" aria-label="模型实际书写的笔迹">
+<rect id="sheet" fill="#fcfbf7"/><path id="guides" d="M500 0V1000 M0 500H1000 M0 0L1000 1000 M1000 0L0 1000" fill="none" stroke="#b3cbbf" stroke-width="1.8" stroke-dasharray="12 13"/>
+<path id="paper"/></svg></div>
+<div id="tabs"></div>
+<div class="line"><button id="play" type="button">回放</button><input aria-label="笔迹进度" id="pro" type="range" min="1" max="100" value="100"><small id="caption"></small></div>
+<div class="resume"><div class="line"><button id="resume">从进度处续写</button><button id="importInk" class="link">导入前缀或记录</button><input type="file" hidden id="inkFile" accept=".json,application/json"></div>
+<small id="given">拖动上方进度条选取已写部分，再续写目标文字。</small></div>
+</div></section>
+<div class="bottom"><p>连写和续写为实验功能，可能漏笔或提前停笔。</p><div class="line"><button id="svg">保存当前 SVG</button><button id="json">全部轨迹 JSON</button><button id="record">完整记录（含风格向量）</button></div></div>
+</main>
+<script>
+const $=id=>document.getElementById(id)
+let layout=null,record=null,data=[],active=0,frame=0,points=[],busy=false,width=15
+function d(n=points.length){return points.slice(0,n).map(([x,y,l])=>(l?'M':'L')+x.toFixed(2)+' '+y.toFixed(2)).join(' ')}
+function ink(n){$('paper').setAttribute('d',d(n));$('pro').value=n;$('caption').textContent=n+' / '+points.length+' 点'}
+function stop(){cancelAnimationFrame(frame);frame=0;$('play').textContent='回放'}
+function show(i){
+ stop();active=i
+ const page=i===-1
+ const arranged=page&&record.placed
+ const r=page?{ink:(record.placed||data).flatMap(q=>q.ink),style:data[0].style,cap:data.some(q=>q.cap)}:data[i], trace=r.ink
+ $('grid').classList.toggle('page',page)
+ $('guide').hidden=page
+ const xs=trace.map(t=>t[0]),ys=trace.map(t=>t[1])
+ const x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y
+ const scale=(page?930:825)/Math.max(w,h,.0001)
+ width=page?Math.min(25,Math.max(2.6,scale*.038)):15
+ points=trace.map(([a,b,l])=>[500+(a-x-w/2)*scale,500+(b-y-h/2)*scale,l])
+ const viewport=arranged?record.frame:[0,0,1000,1000]
+ $('grid').classList.toggle('canvas',!!arranged)
+ $('paper').ownerSVGElement.setAttribute('viewBox',viewport.join(' '))
+ if(arranged){
+  for(const [j,k] of ['x','y','width','height'].entries())$('sheet').setAttribute(k,viewport[j])
+  points=trace;width=record.stroke_width
+ }
+ $('paper').style.strokeWidth=String(width)
+ const title=arranged?'整幅 · '+data.length+' 字':page?'连写 ' +data.length+' 字 · '+(data.at(-1).row+1)+' 行':(r.query||r.char)
+ $('title').textContent=title+(r.cap?'　·　有截断':page?'':'　·　实际笔迹')
+ const fixed=(page?data:[r]).reduce((n,q)=>n+(q.given||0),0)
+ $('given').textContent=fixed?'本次保留 '+fixed+' 点，新增 '+(points.length-fixed)+' 点。':
+  '拖动进度条选择前缀。多字续写请先使用连续书写。'
+ $('pro').max=points.length;ink(points.length)
+ const m=$('meta');m.replaceChildren()
+ function pair(k,v){const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;m.append(a,b)}
+ pair('当前笔迹',r.style=='default'?'默认笔迹':'自定义向量')
+ if(r.original)pair('标点映射',r.original+' → '+r.char)
+ pair('调用方式',arranged?'整幅排版':page?'连续书写':r.via=='native'?'原生字直调':r.via=='structure'?'按字获取结构':r.named?'按字拆分后组合':'直接组合部件')
+ if(r.ids){pair('结构式',r.ids+'　'+r.layout);if(r.effective&&r.effective!==r.ids)pair('继续拆分',r.effective);pair('同位置样本',r.support.join(' / '))}
+ if(r.via=='compose')pair('整字编码','未调用')
+ pair('生成状态',r.cap?'达到点数上限':fixed===points.length?'未新增笔迹':'正常停笔')
+ $('tabs').replaceChildren()
+ if(record.placed||record.metadata.continuous&&data.length>1){
+  const all=document.createElement('button');all.textContent='整页';all.classList.toggle('chosen',page);all.onclick=()=>show(-1);$('tabs').append(all)
+ }
+ if(data.length>1)data.forEach((q,j)=>{let btn=document.createElement('button');btn.textContent=q.query||q.char;btn.classList.toggle('chosen',i===j);btn.onclick=()=>show(j);$('tabs').append(btn)})
+}
+function status(s,isError=false){$('status').classList.toggle('bad',isError);$('status').textContent=s}
+let home,origin,current
+const label=v=>v.every((x,j)=>x===home[j])?'默认':'自定义向量'
+const ctrls=document.querySelectorAll('#typeset button,#typeset input,.space button,.space input,#reset,#go,#text,#mapping,#continuous,#resume,#importInk,.pills button')
+function enable(on){
+ busy=!on
+ ctrls.forEach(x=>x.disabled=!on)
+ $('anchor').disabled=!on||!current||current.every((x,i)=>x===origin[i])
+}
+function readDistance(){
+ const d=Number($('amount').value)
+ $('val').textContent=(d>0?'+':'')+d.toFixed(2)
+}
+function selectAxis(){
+ if(!current)return
+ const j=$('dim').valueAsNumber-1
+ if(!Number.isInteger(j)||j<0||j>127)return
+ $('coord').value=String(current[j])
+ const scale=33/Math.max(.001,...current.map(Math.abs))
+ $('histogram').replaceChildren(...current.map((x,k)=>{
+  const bar=document.createElementNS('http://www.w3.org/2000/svg','rect')
+  const dy=x*scale
+  for(const [name,val] of Object.entries({x:4*k,y:36-Math.max(dy,0),width:3,height:Math.max(.6,Math.abs(dy)),fill:j===k?'#b35324':x>=0?'#09634e':'#77978a'}))bar.setAttribute(name,val)
+  return bar
+ }))
+}
+function anchorHere(){
+ origin=current.slice()
+ $('origin').textContent=label(origin)==='默认'?'从默认笔迹出发':'已更换探索起点'
+ $('amount').value='0';readDistance()
+ $('anchor').disabled=true
+}
+async function request(path,payload){
+ const res=await fetch(path,payload===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+ const result=await res.json()
+ if(!res.ok)throw new Error(result.error||'输入无法处理')
+ return result
+}
+let usedSeed='17',usedDistance='0'
+function display(res){
+ record=res;data=res.glyphs
+ show(res.placed||res.metadata.continuous&&data.length>1?-1:0)
+ const shrink=res.warnings.find(w=>w.code==='layout_shrunk')
+ $('layoutHint').textContent=res.frame?('画布 '+res.frame.slice(2).join(' × ')+'　笔迹 '+res.bounds.slice(2).map(Math.round).join(' × ')+(shrink?'　已缩至 '+(100*shrink.factor).toFixed(1)+'%':'')):'基于现有轨迹重排。启用后可在文字中使用空格和换行。'
+}
+function settings(){
+ const number=id=>$(id).valueAsNumber
+ return {bounds:[0,0,number('canvasW'),number('canvasH')],font_size:number('em'),letter_spacing:number('letters'),line_spacing:number('lines'),padding:number('margin'),direction:document.querySelector('input[name=dir]:checked').value,wrap:$('wrap').checked,align:$('center').checked?'center':'start'}
+}
+async function reflow(spec){
+ if(busy||!record)return
+ stop();enable(false)
+ try{
+  const {placed,layout:prior,transforms,...raw}=record
+  const res=await request('/layout',{record:raw,layout:spec})
+  layout=spec;display(res);status('')
+ }catch(e){status(e.message,true)}
+ finally{enable(true)}
+}
+$('arrange').onclick=()=>reflow(settings())
+$('natural').onclick=()=>reflow(null)
+async function submit(vector=null,prefix=null){
+ if(busy)return
+ stop();enable(false);status('正在书写，新向量首次组字需要几秒…')
+ try{
+  if(!home){
+   const start=await request('/style')
+   home=start.vector
+   if(start.structure){
+    $('text').value='沐⿰'
+   }else{
+    $('structural').hidden=true
+    $('notice').textContent='当前已加载基础模型。组字需要安装 structure 与 symbols 两个资源包。'
+   }
+   origin=home.slice()
+  }
+  const move=vector===null
+  if(move){
+   const seed=$('seed').valueAsNumber,amount=Number($('amount').value)
+   if(!Number.isInteger(seed)||seed<0||seed>4294967295)throw new Error('方向编号应为 0 到 4294967295 的整数')
+   vector=amount===0?origin:(await request('/style',{style:origin,seed,amount})).vector
+  }
+  const res=await request('/write',{text:$('text').value,style:vector,map_punctuation:$('mapping').checked,continuous:$('continuous').checked,prefix,layout})
+  current=res.vector
+  if(!move)anchorHere()
+  usedSeed=$('seed').value;usedDistance=$('amount').value
+  $('kind').textContent=label(current)==='默认'?'默认笔迹':'自定义向量'
+  display(res);selectAxis();status('')
+ }catch(e){
+  $('seed').value=usedSeed;$('amount').value=usedDistance;readDistance()
+  status(e.message+'　未更新笔迹',true)
+ }finally{enable(true)}
+}
+$('text').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submit()}}
+$('form').onsubmit=e=>{e.preventDefault();submit()}
+$('amount').oninput=readDistance
+$('amount').onchange=()=>submit()
+$('seed').onkeydown=e=>{if(e.key==='Enter')submit()}
+$('shuffle').onclick=()=>{
+ $('seed').value=crypto.getRandomValues(new Uint32Array(1))[0]
+ if(Number($('amount').value)===0)$('amount').value='.35'
+ readDistance();submit()
+}
+$('reset').onclick=()=>{if(home){$('seed').value='17';submit(home)}else submit()}
+$('anchor').onclick=()=>{anchorHere();usedDistance='0'}
+$('histogram').onclick=e=>{
+ if(busy)return
+ const b=$('histogram').getBoundingClientRect()
+ $('dim').value=Math.max(1,Math.min(128,1+Math.floor(128*(e.clientX-b.left)/b.width)))
+ selectAxis()
+}
+$('dim').oninput=selectAxis
+$('apply').onclick=()=>{
+ if(!current)return
+ const i=$('dim').valueAsNumber-1,x=$('coord').valueAsNumber
+ if(!Number.isInteger(i)||i<0||i>127||!Number.isFinite(x))return status('请输入 1 到 128 的维度编号和有效数值',true)
+ const v=current.slice();v[i]=x;submit(v)
+}
+$('coord').onkeydown=e=>{if(e.key==='Enter')$('apply').click()}
+$('load').onclick=()=>$('pick').click()
+$('pick').onchange=async()=>{
+ const file=$('pick').files[0]
+ if(!file)return
+ $('pick').value=''
+ try{
+  if(file.size>32768)throw new Error('文件过大')
+  const v=JSON.parse(await file.text())
+  if(!Array.isArray(v)||v.length!==128||!v.every(Number.isFinite))throw new Error('格式无效')
+  await submit(v)
+ }catch(e){status('请导入含 128 个有限数值的 JSON 数组，大小不超过 32 KiB',true)}
+}
+$('download').onclick=()=>{if(current)save(JSON.stringify(current),'bimo-style.json','application/json')}
+for(const btn of document.querySelectorAll('.pills button'))btn.onclick=()=>{if(!busy){$('text').value=btn.textContent;submit()}}
+$('pro').oninput=()=>{stop();if(points.length)ink(Number($('pro').value))}
+$('resume').onclick=()=>{
+ if(!record||busy)return
+ stop()
+ if(data.length>1&&(!record.metadata.continuous||!$('continuous').checked))
+  return status('多字续写请先勾选连续书写，点击写出来。',true)
+ let left=Number($('pro').value)
+ if(left===points.length)return status('请先向左拖动进度条，选择要保留的部分。',true)
+ const prefix=[]
+ for(let j=0;j<data.length;j++){
+  const q=data[j]
+  const size=active>=0&&j<active?q.ink.length:Math.min(left,q.ink.length)
+  prefix.push({char:q.char,row:q.row||0,ink:q.ink.slice(0,size)})
+  if(active<0)left-=size
+  if(active===j||!left)break
+ }
+ submit(current,prefix)
+}
+$('importInk').onclick=()=>$('inkFile').click()
+$('inkFile').onchange=async()=>{
+ const file=$('inkFile').files[0]
+ if(!file)return
+ $('inkFile').value=''
+ try{
+  if(file.size>2*1024*1024)throw Error()
+  const prefix=JSON.parse(await file.text())
+  if(!prefix||typeof prefix!=='object')throw Error()
+  if(prefix.schema_version){
+   const rec=await request('/layout',{record:prefix})
+   layout=rec.layout||null;current=rec.vector;anchorHere()
+   $('text').value=rec.metadata.text
+   $('continuous').checked=!!rec.metadata.continuous
+   $('mapping').checked=!!rec.metadata.map_punctuation
+   $('kind').textContent=label(current)==='默认'?'默认笔迹':'自定义向量'
+   if(layout){
+    const [, ,w,h]=layout.bounds||rec.frame
+    for(const [id,val] of Object.entries({canvasW:w,canvasH:h,margin:layout.padding,em:layout.font_size,letters:layout.letter_spacing,lines:layout.line_spacing}))$(id).value=val
+    document.querySelector('input[name=dir][value="'+layout.direction+'"]').checked=true
+    $('wrap').checked=layout.wrap;$('center').checked=layout.align==='center'
+   }
+   display(rec);selectAxis();status('已恢复完整记录');return
+  }
+  await submit(null,prefix)
+ }catch(e){status('请导入点数组或按字排列的前缀 JSON，大小不超过 2 MiB。',true)}
+}
+$('play').onclick=()=>{
+ if(frame){stop();return}
+ if(!points.length)return
+ const t=performance.now()
+ $('play').textContent='暂停'
+ function tick(s){const n=Math.min(points.length,1+Math.floor((s-t)/25));ink(n);if(n<points.length)frame=requestAnimationFrame(tick);else stop()}
+ frame=requestAnimationFrame(tick)
+}
+$('guide').onclick=()=>{$('guide').textContent=$('grid').classList.toggle('off')?'显示米字格':'隐藏米字格'}
+function save(s,name,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:mime}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+$('json').onclick=()=>{if(data.length)save(JSON.stringify(data),'bimo-ink.json','application/json')}
+$('record').onclick=()=>{if(record)save(JSON.stringify(record),'bimo-record.json','application/json')}
+$('svg').onclick=()=>{
+ if(!data.length)return
+ const dims=active<0&&record.frame?' width="'+record.frame[2]+'" height="'+record.frame[3]+'"':''
+ const view=$('paper').ownerSVGElement.getAttribute('viewBox')
+ const content='<svg xmlns="http://www.w3.org/2000/svg"'+dims+' viewBox="'+view+'"><path fill="none" stroke="#132c26" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round" d="'+d()+'"/></svg>'
+ save(content,active<0?'bimo-page.svg':'bimo-'+(active+1)+'.svg','image/svg+xml')
+}
+submit()
+</script></html>

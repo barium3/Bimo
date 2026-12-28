@@ -1,0 +1,36 @@
+# Local candidate checklist
+
+This checkout has no publisher, upload job or remote model downloader. All examples read local files. Do not distribute the checkout or any pack until its respective reviews are complete.
+
+## Environment
+
+Reference CPU tests used macOS arm64, Python 3.12.16, PyTorch 2.16.0, NumPy 2.5.5 and safetensors 0.8.0. Set one CPU thread and preserve input batches for strict regression. A second environment used PyTorch 2.7.1. The port matched the legacy engine on the same runtime. Between runtimes all 1,152 primary samples preserved point counts, pen-start sequences and cap flags. In 1,150 cases the maximum absolute coordinate difference was under 0.0001. Coordinates did not match bit for bit between versions. No Linux, Windows or GPU validation is claimed.
+
+## Pack contract
+
+A root contains separate base, style, symbols, structure and extended directories. Each pack contains a manifest.json with schema 1, family bimo-1, the pack name, file SHA-256 values, and required manifest hashes. The structure pack binds the exact base and symbols revisions. Extended binds the symbols revision. Install only the required folders. The code does not require a checksum of its own source tree.
+
+The loader checks resources on first use and caches up to two style-conditioned component indices per writer. To check all installed resources, run `python -m bimo --assets ASSETS verify`. A local checksum detects corruption. Verify distribution hashes through an independent trusted channel before loading any new artifact.
+
+For a trusted internal input set only, `python tools/export_packs.py SOURCE NEW_OUTPUT` reads e70.pt, planner.pt, classes.json, presets.json, symbols.json and extra_ids.json from the source directory. It uses weights-only checkpoint loading, selects only the two model states, and checks each tensor after safetensors conversion. No public inference call accepts pickled models. Keep conversion inputs and destination outside this checkout.
+
+## Rehearsal
+
+```sh
+python -m unittest discover -s tests -v
+export BIMO_TEST_ASSETS=/path/to/local/assets
+python -m unittest discover -s tests -v
+python training/check.py
+python tests/preview.py /path/to/local/test-results
+```
+
+The first suite can run without any inference dependencies. The integration suite requires all five packs and tests missing packs by constructing temporary subsets. The optional preview test needs an already installed Node.js, Playwright and Chromium. Set BIMO_CHROME for a local Chrome executable and make Playwright available to Node. It binds only to localhost. Test output contains generated traces, so write it outside the repository.
+
+## Before distribution
+
+- [ ] Approve original code rights and the final software license. Replace the provisional license file and update project metadata.
+- [ ] Resolve the rights of each data source, export, style coordinate, sample and model derivative. Keep uncleared items internal. Attach actual notices where required.
+- [ ] Complete memorization, writer-association and human readability review. Record failures and dataset limitations.
+- [ ] Check target operating systems and package naming. Verify a blank-environment installation against the final public artifacts.
+- [ ] Build from a clean tagged revision, check repository history and package contents, then record external archive hashes. Do not ship browser test outputs, private caches, research ZIPs or server operations files.
+- [ ] Decide whether to offer inference-only source, specified research access or a broader release. Full training reproducibility needs separate validation with authorized source data.
