@@ -121,4 +121,4 @@ The native vocabulary includes 3,876 Han characters. Coverage of a symbolic tabl
 
 ## Documentation and license
 
-See [training notes](docs/TRAINING.md) and [verification](docs/RELEASE.md). Bimo’s original software and accompanying documentation use the [MIT License](LICENSE). Bundled third-party files retain their own [notices](THIRD_PARTY.md). The model weights, default style and symbolic tables are hosted separately on [Hugging Face](https://huggingface.co/Barium3/Bimo).
+See [training notes](docs/TRAINING.md) and [verification](docs/RELEASE.md). Bimo’s original software and accompanying documentation use the [MIT License](LICENSE). The model weights, default style and symbolic tables are hosted separately on [Hugging Face](https://huggingface.co/Barium3/Bimo).

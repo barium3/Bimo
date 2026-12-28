@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md) · [TypeScript reference](src/bimo.d.mts) · [Minimal sketch](examples/minimal/sketch.mjs) · [Studio](examples/studio/sketch.mjs)
 
-Write Chinese pen trajectories in a browser. The engine uses ES modules, workers and WebAssembly SIMD. The two demos add p5.js for drawing. Inference runs locally, including component planning and continuation. The private archive contains no model files. Bimo.js uses the [MIT License](LICENSE). See [third-party notices](THIRD_PARTY.md) for p5.js.
+Write Chinese pen trajectories in a browser. The engine uses ES modules, workers and WebAssembly SIMD. The two demos add p5.js for drawing. Inference runs locally, including component planning and continuation. The private archive contains no model files. Bimo.js uses the [MIT License](LICENSE).
 
 [Python SDK](https://github.com/barium3/Bimo) · [Model files](https://huggingface.co/Barium3/Bimo)
 

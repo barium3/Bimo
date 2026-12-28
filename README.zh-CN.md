@@ -130,4 +130,4 @@ mixed = pen.write("山沐[⿰氵木]水", continuous=True, style=v)
 
 ## 文档与许可
 
-更多实现细节见[训练参考](docs/TRAINING.zh-CN.md)与[验收记录](docs/RELEASE.zh-CN.md)。Bimo 自研软件和配套文档采用 [MIT 许可证](LICENSE)，另有[中文译文](docs/MIT.zh-CN.md)。随附的第三方文件保留各自的[许可和声明](THIRD_PARTY.zh-CN.md)。模型权重、默认风格和符号表单独托管在 [Hugging Face](https://huggingface.co/Barium3/Bimo)。
+更多实现细节见[训练参考](docs/TRAINING.zh-CN.md)与[验收记录](docs/RELEASE.zh-CN.md)。Bimo 自研软件和配套文档采用 [MIT 许可证](LICENSE)，另有[中文译文](docs/MIT.zh-CN.md)。模型权重、默认风格和符号表单独托管在 [Hugging Face](https://huggingface.co/Barium3/Bimo)。

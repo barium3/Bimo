@@ -9,4 +9,3 @@ prune assets
 prune private
 recursive-include training *.py
 include MODEL_CARD.zh-CN.md THIRD_PARTY.zh-CN.md
-include notices/Yi-Bai.txt

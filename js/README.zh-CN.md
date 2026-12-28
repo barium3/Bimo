@@ -4,7 +4,7 @@
 
 `@barium3/bimo@0.1.0` 提供浏览器端中文手写轨迹生成。浏览器通过 ES Modules、Web Worker 和 WebAssembly SIMD 执行书写。单独使用 SDK 不依赖 p5.js、Python 或推理服务。包内有类型声明、四个 WASM 文件、内核源代码和两个 p5.js 示例。模型资源单独保管，包内没有权重、密钥或生成笔迹。
 
-Bimo.js 自研代码采用 [MIT 许可证](LICENSE)。示例所用的 p5.js 见[第三方声明](THIRD_PARTY.md#第三方声明)。
+Bimo.js 自研代码采用 [MIT 许可证](LICENSE)。
 
 [Python SDK](https://github.com/barium3/Bimo/blob/main/README.zh-CN.md) · [模型文件](https://huggingface.co/Barium3/Bimo)
 

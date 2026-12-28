@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 classifiers = ["Private :: Do Not Upload"]
-license-files = ["LICENSE", "docs/MIT.zh-CN.md", "THIRD_PARTY.md", "THIRD_PARTY.zh-CN.md", "notices/Yi-Bai.txt"]
+license-files = ["LICENSE", "docs/MIT.zh-CN.md"]
 dependencies = []
 
 [project.optional-dependencies]
