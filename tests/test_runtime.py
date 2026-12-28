@@ -26,7 +26,9 @@ class RuntimeTests(unittest.TestCase):
             root = Path(tmp)
             def add(*keys):
                 for key in keys:
-                    shutil.copytree(self.root / key, root / key)
+                    # Hub blobs may be read-only. Damage tests need writable
+                    # private copies, never the cached files or their links.
+                    shutil.copytree(self.root / key, root / key, copy_function=shutil.copyfile)
             add("base")
             compact = Bimo.load(root, style=point)
             self.assertEqual(compact.write("山")[0]["ink"], self.pen.write("山")[0]["ink"])
